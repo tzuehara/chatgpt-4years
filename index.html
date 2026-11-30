@@ -1,0 +1,984 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="2022年11月30日のChatGPT公開から4年。モデル開発競争、派生サービス、特化型AI、フィジカルAI、企業の成長、時価総額ランキング、社会と政策の変化を、企業ごとに時系列でたどる年表です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ChatGPT 4周年 AI年表">
+<meta property="og:description" content="1,461日で、AIはどこまで来た？ モデル競争・サービス・科学・ロボット・お金と社会の4年間を年表で。">
+<meta property="og:image" content="https://tzuehara.github.io/chatgpt-4years/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://tzuehara.github.io/chatgpt-4years/">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px;font-family:system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>ChatGPT 4周年 AI年表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+/* Layout: 濃紺の記念ヒーロー（数字と1,461日のマス目だけ）→ 固定サブナビ → 1カラムの章立て。企業は固定色で全章共通 */
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --surface-2:#e9edf6; --ink:#121a2b; --muted:#566078; --line:#d9dfeb;
+  --accent:#2444d6; --accent-soft:#e3e8ff;
+  --hero-bg:#0c1430; --hero-ink:#f2f4ff; --hero-muted:#9aa6cf; --hero-cell:#1d2752;
+  --c-openai:#0e8f6c; --c-google:#2f63d8; --c-anthropic:#c4622d; --c-meta:#7552e6; --c-xai:#3d4456;
+  --c-microsoft:#0790b3; --c-china:#d2373c; --c-mistral:#c98a00;
+  --font-display:"Zen Kaku Gothic New","Noto Sans JP",system-ui,sans-serif;
+  --font-body:"Noto Sans JP","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
+  --font-num:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1020; --surface:#131a2d; --surface-2:#1a2238; --ink:#e7ebf6; --muted:#9ba4ba; --line:#28324c;
+  --accent:#8ea2ff; --accent-soft:#1e2950;
+  --hero-bg:#070b1a; --hero-ink:#f2f4ff; --hero-muted:#93a0c8; --hero-cell:#161e40;
+  --c-openai:#2fc596; --c-google:#6e98ff; --c-anthropic:#ec8a55; --c-meta:#a48cff; --c-xai:#b7bfd3;
+  --c-microsoft:#3cc4e6; --c-china:#ff6a6e; --c-mistral:#f0b22a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1020; --surface:#131a2d; --surface-2:#1a2238; --ink:#e7ebf6; --muted:#9ba4ba; --line:#28324c;
+  --accent:#8ea2ff; --accent-soft:#1e2950;
+  --hero-bg:#070b1a; --hero-ink:#f2f4ff; --hero-muted:#93a0c8; --hero-cell:#161e40;
+  --c-openai:#2fc596; --c-google:#6e98ff; --c-anthropic:#ec8a55; --c-meta:#a48cff; --c-xai:#b7bfd3;
+  --c-microsoft:#3cc4e6; --c-china:#ff6a6e; --c-mistral:#f0b22a; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero-bg)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.3;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--hero-bg);color:var(--hero-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.5rem);padding-bottom:3rem;overflow:hidden}
+.hero-top{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,56px);align-items:end}
+.big4{font-family:var(--font-num);font-weight:900;font-size:clamp(150px,26vw,320px);line-height:.78;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--hero-ink);position:relative}
+.big4 span{position:absolute;inset:0;color:var(--hero-ink);clip-path:inset(0 0 100% 0);animation:fill 1.6s .2s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes fill{to{clip-path:inset(0 0 0 0)}}
+.hero-copy{min-width:0;padding-bottom:.4rem}
+.eyebrow{font-family:var(--font-mono);font-size:13px;letter-spacing:.14em;color:var(--hero-muted);text-transform:uppercase}
+.hero h1{font-size:clamp(28px,4.4vw,52px);font-weight:900;margin:.4rem 0 .8rem}
+.hero h1 em{font-style:normal;color:#9fb2ff}
+.hero .lead{color:var(--hero-muted);max-width:40em;font-size:clamp(15px,1.6vw,17px)}
+.daygrid-box{margin-top:2.4rem}
+.daygrid-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--hero-muted);margin-bottom:.6rem}
+.daygrid-head b{color:var(--hero-ink);font-family:var(--font-mono)}
+#daygrid{width:100%;height:auto;display:block}
+.daygrid-years{position:relative;height:18px;font-family:var(--font-mono);font-size:12px;color:var(--hero-muted);margin-top:.4rem}
+.daygrid-years span{position:absolute;top:0;white-space:nowrap;border-left:1px solid var(--hero-muted);padding-left:4px;line-height:1.2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--hero-muted);margin-top:.8rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#ffffff1f;border:1px solid #ffffff1f;border-radius:14px;overflow:hidden;margin-top:2.2rem}
+.stat{background:var(--hero-bg);padding:18px 18px 16px;min-width:0}
+.stat .n{font-family:var(--font-num);font-weight:900;font-size:clamp(28px,3.4vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+.stat .n small{font-size:.45em;font-family:var(--font-body);font-weight:700;margin-left:2px}
+.stat .l{font-size:13px;color:var(--hero-muted);margin-top:.5rem;line-height:1.55}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.nav a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.nav a:hover{background:var(--surface-2);color:var(--ink)}
+.nav a.on{background:var(--ink);color:var(--bg)}
+
+/* ---------- Sections ---------- */
+section{padding-block:4.5rem 1rem;scroll-margin-top:56px}
+.sec-head{display:grid;gap:.6rem;margin-bottom:2rem;max-width:760px}
+.sec-no{font-family:var(--font-mono);font-size:13px;color:var(--accent);letter-spacing:.1em}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:900}
+.sec-head p{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+
+/* eras */
+.eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.era{padding:20px;min-width:0;display:flex;flex-direction:column;gap:.6rem}
+.era .y{font-family:var(--font-num);font-weight:900;font-size:30px;line-height:1;color:var(--accent)}
+.era h3{font-size:19px}
+.era p{font-size:14.5px;color:var(--muted)}
+.era ul{margin:0;padding-left:1.1em;font-size:14px}
+.era li{margin:.15rem 0}
+
+/* chips / filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;font:500 13.5px var(--font-body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.chip[aria-pressed="false"]{opacity:.45}
+.chip[aria-pressed="false"] i{background:transparent;border:1.5px solid var(--cc)}
+.chip.small{font-size:12.5px;padding:4px 10px}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:color-mix(in srgb,var(--cc) 14%,transparent);color:var(--cc);white-space:nowrap}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cc)}
+
+/* lanes */
+.lanes-box{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#lanes{display:block;min-width:1120px;width:100%;height:auto}
+#lanes text{font-family:var(--font-body)}
+#lanes .lane-name{font:700 13px var(--font-display);fill:var(--ink)}
+#lanes .lane-sub{font-size:10.5px;fill:var(--muted)}
+#lanes .tick{font:500 11px var(--font-mono);fill:var(--muted)}
+#lanes .grid{stroke:var(--line);stroke-width:1}
+#lanes .gridy{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+#lanes .lbl{font-size:11px;fill:var(--ink);font-weight:500}
+#lanes .ev{cursor:pointer}
+#lanes .ev circle{stroke:var(--surface);stroke-width:2}
+#lanes .ev:hover circle,#lanes .ev.sel circle{stroke:var(--ink);stroke-width:2.5}
+#lanes .today{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:4 3}
+#lanes .today-t{font:700 11px var(--font-mono);fill:var(--accent)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.detail{margin-top:14px;padding:18px 20px;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start}
+.detail .dd{font-family:var(--font-mono);font-size:14px;color:var(--muted);white-space:nowrap;padding-top:3px}
+.detail h3{font-size:20px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.detail .body{grid-column:2;min-width:0;display:grid;gap:.4rem}
+.detail .imp{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:10px}
+
+/* event list */
+.yearblock{margin-top:2.2rem}
+.yearblock h3{font-family:var(--font-num);font-size:26px;font-weight:900;display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.yearblock h3 span{font-family:var(--font-display);font-size:15px;font-weight:700;color:var(--muted)}
+.evlist{list-style:none;margin:0;padding:0}
+.evrow{display:grid;grid-template-columns:96px 128px 1fr;gap:4px 16px;padding:12px 6px;border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.evrow .d{font-family:var(--font-mono);font-size:13.5px;color:var(--muted);padding-top:2px}
+.evrow .t{font-weight:700}
+.evrow .s{font-size:14.5px;color:var(--muted);margin-top:2px}
+.evrow .s b{color:var(--ink);font-weight:500}
+.evrow .main{min-width:0}
+.evrow.flash{background:var(--accent-soft);border-radius:8px}
+.evrow .major{font-size:11px;font-weight:700;color:var(--accent);margin-left:6px;letter-spacing:.05em}
+
+/* duels */
+.duels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.duel{padding:20px;min-width:0}
+.duel h3{font-size:18px;margin-bottom:.3rem}
+.duel > p{font-size:14px;color:var(--muted);margin-bottom:.9rem}
+.chain{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.chain li{display:grid;grid-template-columns:72px 14px 1fr;gap:10px;align-items:start;position:relative;padding-bottom:10px}
+.chain li .d{font-family:var(--font-mono);font-size:12.5px;color:var(--muted);text-align:right;padding-top:2px}
+.chain li .dot{width:12px;height:12px;border-radius:50%;background:var(--cc);margin-top:6px;position:relative}
+.chain li:not(:last-child) .dot::after{content:"";position:absolute;left:5px;top:14px;width:2px;height:calc(100% + 18px);background:var(--line)}
+.chain li .x{font-size:14.5px;min-width:0}
+.chain li .x b{font-weight:700}
+.chain li .x span{color:var(--muted)}
+
+/* services */
+.svc-cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.svc-group{margin-top:2rem}
+.svc-group > h3{font-size:20px;margin-bottom:.3rem}
+.svc-group > p{color:var(--muted);font-size:14.5px;margin-bottom:1rem;max-width:60em}
+.svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.svc{padding:20px;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.svc header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.svc h4{font:900 21px var(--font-display);margin:0}
+.svc .by{font-size:12.5px;color:var(--muted)}
+.svc .since{font-family:var(--font-mono);font-size:12px;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:6px;white-space:nowrap}
+.svc .what{font-size:14.5px}
+.svc ol{list-style:none;margin:0;padding:0;border-top:1px dashed var(--line)}
+.svc ol li{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:13.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.svc ol li .d{font-family:var(--font-mono);color:var(--muted);font-size:12.5px;padding-top:1px}
+.svc .tip{font-size:13.5px;background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.svc .tip b{color:var(--accent);margin-right:6px;font-size:12px;letter-spacing:.05em}
+
+/* physical */
+.phys-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:.5rem}
+.pstat{padding:16px 18px;display:grid;gap:4px;min-width:0}
+.pstat b{font-family:var(--font-num);font-weight:900;font-size:26px;line-height:1.1;color:var(--accent)}
+.pstat span{font-size:13.5px;color:var(--muted)}
+.svc.feature{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.svc .flag{font-size:11.5px;font-weight:700;color:var(--bg);background:var(--accent);padding:2px 8px;border-radius:6px;align-self:flex-start}
+@media (max-width:720px){.phys-stats{grid-template-columns:1fr}}
+
+/* growth */
+.growth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gcard{padding:20px;display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.gcard h3{font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gcard .role{font-size:13px;color:var(--muted)}
+.gcard .story{font-size:14.5px}
+.gchart{width:100%;height:auto;display:block}
+.gchart text{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
+.gchart .val{fill:var(--ink);font-weight:700}
+.gcap{font-size:12.5px;color:var(--muted)}
+.kv{display:flex;flex-wrap:wrap;gap:8px}
+.kv span{font-size:12.5px;background:var(--surface-2);border-radius:8px;padding:4px 10px}
+.kv span b{font-family:var(--font-mono);margin-right:4px}
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.mini{padding:18px;min-width:0;display:flex;flex-direction:column;gap:.5rem}
+.mini h4{font:900 17px var(--font-display);margin:0}
+.mini p{font-size:13.5px;color:var(--muted)}
+
+/* market cap */
+.mc-box{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+#bump{display:block;min-width:900px;width:100%;height:auto}
+#bump text{font-family:var(--font-body)}
+#bump .col-h{font:900 15px var(--font-num);fill:var(--ink)}
+#bump .col-s{font:500 11px var(--font-mono);fill:var(--muted)}
+#bump .rk{font:700 12px var(--font-mono);fill:var(--muted)}
+#bump .pill-t{font-size:12.5px;font-weight:700}
+#bump .pill-v{font:700 11.5px var(--font-mono)}
+#bump .pill.dim{opacity:.25}
+#bump .link.dim{opacity:.12}
+.mc-notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.mc-note{padding:18px;min-width:0}
+.mc-note h4{font:900 16px var(--font-display);margin:0 0 .4rem}
+.mc-note p{font-size:14px;color:var(--muted)}
+.mc-toggle{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+
+/* society */
+.soc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.soc-col{min-width:0}
+.soc-col h3{font-family:var(--font-num);font-size:24px;font-weight:900;border-bottom:2px solid var(--ink);padding-bottom:4px;margin-bottom:10px}
+.soc-item{padding:12px 14px;margin-bottom:10px;display:grid;gap:.3rem}
+.soc-item .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.soc-item .d{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
+.soc-item .t{font-weight:700;font-size:14.5px;line-height:1.5}
+.soc-item p{font-size:13px;color:var(--muted);line-height:1.6}
+.k-policy{--cc:#2f63d8}.k-law{--cc:#7552e6}.k-society{--cc:#0e8f6c}.k-japan{--cc:#d2373c}.k-money{--cc:#c98a00}
+
+/* sources */
+.notes{font-size:14px;color:var(--muted);display:grid;gap:.8rem;max-width:860px}
+.src{columns:2;column-gap:28px;font-size:13.5px;padding-left:1.1em;margin:0}
+.src li{break-inside:avoid;margin-bottom:.35rem}
+footer{padding-block:3rem 4rem;color:var(--muted);font-size:13px}
+
+/* company color hooks */
+.co-openai{--cc:var(--c-openai)}.co-google{--cc:var(--c-google)}.co-anthropic{--cc:var(--c-anthropic)}.co-meta{--cc:var(--c-meta)}
+.co-xai{--cc:var(--c-xai)}.co-microsoft{--cc:var(--c-microsoft)}.co-china{--cc:var(--c-china)}.co-mistral{--cc:var(--c-mistral)}.co-indie{--cc:var(--muted)}
+
+@media (max-width:960px){
+  .eras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .soc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mc-notes,.minis{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .hero-top{grid-template-columns:1fr}
+  .duels,.growth,.eras,.soc,.mc-notes,.minis{grid-template-columns:1fr}
+  .evrow{grid-template-columns:1fr;gap:4px}
+  .evrow .d{display:flex;gap:10px;align-items:center}
+  .src{columns:1}
+  .detail{grid-template-columns:1fr}
+  .detail .body{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){.big4 span{animation:none;clip-path:none}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="big4" aria-hidden="true">4<span>4</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">2022.11.30 — 2026.11.30</p>
+        <h1>ChatGPT公開から<em>4年</em>。<br>AIの1,461日をたどる年表</h1>
+        <p class="lead">モデル開発競争、そこから生まれたサービス、急成長した企業、そして社会のルール。2022年11月30日から今日までの世界のAIの動きを、企業ごとに時系列で整理しました。</p>
+      </div>
+    </div>
+
+    <div class="daygrid-box">
+      <div class="daygrid-head"><span>1マス＝1日。色のついたマスは、このページで取り上げた主なモデル発表の日です。</span><span><b id="dayCount">1,461</b> 日</span></div>
+      <svg id="daygrid" role="img" aria-label="2022年11月30日から2026年11月30日までの1,461日を1日1マスで並べた図。主要モデルの発表日を企業色で示す"></svg>
+      <div class="daygrid-years" id="dgYears"></div>
+      <div class="legend" id="heroLegend"></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">5<small>日</small></div><div class="l">ChatGPTの利用者が100万人を超えるまで（2022年12月）</div></div>
+      <div class="stat"><div class="n">約2<small>か月</small></div><div class="l">月間利用者1億人まで。当時史上最速と報じられた（2023年1月）</div></div>
+      <div class="stat"><div class="n">12<small>億人</small></div><div class="l">ChatGPTの週間利用者数（2026年9月のDevDayで公表と報道）</div></div>
+      <div class="stat"><div class="n">約14<small>倍</small></div><div class="l">NVIDIAの時価総額。約0.36兆ドル（2022年末）から最高5兆ドル（2025年10月）へ</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="ページ内の章">
+  <div class="wrap" id="navlinks">
+    <a href="#overview">4年の流れ</a>
+    <a href="#models">企業別モデル年表</a>
+    <a href="#duels">競争の応酬</a>
+    <a href="#services">派生サービス</a>
+    <a href="#science">特化型AI</a>
+    <a href="#physical">フィジカルAI</a>
+    <a href="#growth">成長した企業</a>
+    <a href="#marketcap">時価総額Top10</a>
+    <a href="#society">社会・政策</a>
+    <a href="#sources">出典</a>
+  </div>
+</nav>
+
+<main>
+<!-- ================= OVERVIEW ================= -->
+<section id="overview"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">CHAPTER 1</span><h2>4年間の流れを、まず一枚で</h2><p>年ごとに主役が入れ替わりました。チャットAIの衝撃から始まり、目と耳を持つAI、考えるAI、そして自分で作業を進めるAIへ。</p></div>
+  <div class="eras">
+    <article class="card era"><div class="y">2022–23</div><h3>衝撃と参入ラッシュ</h3><p>ChatGPTが一般の人にAIを開放。大手各社が一斉に対話AIを投入しました。</p><ul><li>GPT-4登場で「試験に合格するAI」が話題に</li><li>Bard・Claude・LLaMAが相次いで登場</li><li>画像生成（Midjourney）が仕事の道具に</li></ul></article>
+    <article class="card era"><div class="y">2024</div><h3>マルチモーダル化と「考えるAI」</h3><p>文章だけでなく画像・音声・動画を扱うのが当たり前に。年の後半には推論モデルが現れました。</p><ul><li>GPT-4o、Gemini 1.5、Claude 3</li><li>Sora発表で動画生成に注目</li><li>OpenAI o1が「考えてから答える」</li></ul></article>
+    <article class="card era"><div class="y">2025</div><h3>DeepSeekショックとエージェント元年</h3><p>中国発の低コストモデルが市場を揺らし、AIが自分でPCやコードを操作する「エージェント」が実用段階に。</p><ul><li>DeepSeek-R1でNVIDIA株が急落</li><li>Claude Code、Codexなどコーディングエージェント</li><li>GPT-5、Gemini 3、Claude Opus 4.5</li></ul></article>
+    <article class="card era"><div class="y">2026</div><h3>自律化と巨大資本の時代</h3><p>モデルは数時間単位の仕事を任される段階へ。安全面から限定公開されるモデルも登場し、AI企業の上場が相次ぎました。</p><ul><li>GPT-6、Claude 5系、Gemini 4、Meta Muse</li><li>Sora終了、Hugging Face侵入事件</li><li>SpaceX（xAIを統合）とAnthropicが上場</li><li>リーマン予想の証明にAIが貢献（検証中）</li></ul></article>
+  </div>
+</div></section>
+
+<!-- ================= MODELS ================= -->
+<section id="models"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">CHAPTER 2</span><h2>企業別モデル年表</h2><p>横軸が時間、1行が1社です。点をクリックすると詳細が表示されます。会社ボタンで表示を絞り込めます。</p></div>
+  <div class="filters" id="coFilters" role="group" aria-label="表示する企業"></div>
+  <div class="lanes-box"><svg id="lanes" role="img" aria-label="2022年11月から2026年11月までの企業別AIモデル発表の年表"></svg></div>
+  <p class="hint">スマートフォンでは年表を横にスクロールできます。名前つきの点は特に大きな転機です。</p>
+  <div class="card detail" id="detail" aria-live="polite"></div>
+  <div id="evYears"></div>
+</div></section>
+
+<!-- ================= DUELS ================= -->
+<section id="duels"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">CHAPTER 3</span><h2>競争の応酬：誰が出し、誰が追ったか</h2><p>大きな発表には、数週間から数か月で他社が応えてきました。代表的な9つの応酬を順番に追います。「独立系」はMidjourneyやOpenClawなど、大手に属さない会社やプロジェクトです。</p></div>
+  <div class="duels" id="duelList"></div>
+</div></section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">CHAPTER 4</span><h2>派生サービスと既存サービスのAI化</h2><p>基盤モデルの上に、調べる・作る・自動化するためのサービスが次々に生まれました。既存のソフトも生成AIを取り込み、作り方そのものが変わっています。</p></div>
+  <div class="svc-cats" id="svcCats" role="group" aria-label="サービスの分類"></div>
+  <div id="svcGroups"></div>
+</div></section>
+
+<!-- ================= SPECIALIZED ================= -->
+<section id="science"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">CHAPTER 5</span><h2>特化型AI：科学と世界を解くAI</h2><p>対話AIとは別に、タンパク質、遺伝子、材料、仮想世界など、一つの分野に特化したAIが科学の進め方を変えています。ノーベル賞や数学の難問にも届きました。</p></div>
+  <div class="svcs" id="specCards"></div>
+</div></section>
+
+<!-- ================= PHYSICAL ================= -->
+<section id="physical"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">CHAPTER 6</span><h2>フィジカルAI：ロボットと自動運転</h2><p>画面の中のAIが、体を持って現実の世界で動き始めました。NVIDIAのジェンスン・フアン氏は2025年1月のCESで「フィジカルAI」の時代を宣言。人型ロボットは工場で働き始め、無人のロボタクシーは週50万回以上の有料乗車を運ぶまでになりました。</p></div>
+  <div class="phys-stats">
+    <div class="card pstat"><b>50万回／週</b><span>Waymoの有料乗車（2026年3月）。年末に100万回を目指す</span></div>
+    <div class="card pstat"><b>2026年9月</b><span>テスラがハンドルのないCybercabでの乗車サービスを開始（オースティン）</span></div>
+    <div class="card pstat"><b>約2万ドル</b><span>家庭用人型ロボット1X NEOの予約価格（月額499ドルのプランも）</span></div>
+  </div>
+  <div id="physGroups"></div>
+</div></section>
+
+<!-- ================= GROWTH ================= -->
+<section id="growth"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">CHAPTER 7</span><h2>AIで成長した企業の歩み</h2><p>AIの波で企業価値が何倍にもなった会社があります。評価額（未上場は資金調達時の評価、上場企業は時価総額）の推移で見ていきます。</p></div>
+  <div class="growth" id="growthCharts"></div>
+  <div class="minis" id="growthMinis"></div>
+</div></section>
+
+<!-- ================= MARKET CAP ================= -->
+<section id="marketcap"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">CHAPTER 8</span><h2>世界時価総額ランキング Top10 の変化</h2><p>ChatGPT公開直後の2022年末から今日まで、5つの時点を並べました。線は同じ企業をつないでいます。数字は時価総額（兆ドル）の概算です。</p></div>
+  <div class="mc-toggle" role="group" aria-label="強調表示">
+    <button class="chip small" id="mcAll" aria-pressed="true">すべて表示</button>
+    <button class="chip small" id="mcAi" aria-pressed="false">AI関連企業だけ強調</button>
+  </div>
+  <div class="mc-box"><svg id="bump" role="img" aria-label="世界時価総額トップ10の推移。2022年末、2023年末、2024年末、2025年末、2026年11月"></svg></div>
+  <div class="mc-notes">
+    <div class="card mc-note"><h4>NVIDIA：圏外から一時首位へ</h4><p>2022年末は約0.36兆ドルでトップ10圏外。2024年6月に一時世界首位となり、2025年7月に初の4兆ドル、10月に5兆ドルに到達しました。2026年11月時点は約3.6兆ドルで3位。11月はCEOの辞任と復帰で株価が大きく揺れました。</p></div>
+    <div class="card mc-note"><h4>AIの「つるはし」企業が新顔に</h4><p>半導体のBroadcom、TSMCがトップ10入り。2026年はxAIを統合したSpaceXが6月に上場し、いきなり7位に入りました。</p></div>
+    <div class="card mc-note"><h4>入れ替わった顔ぶれ</h4><p>2022年末にいたバークシャー・ハサウェイ、ユナイテッドヘルス、J&amp;J、エクソンモービル、ビザは姿を消しました。トップ10のうち、AIを主力事業とする企業（青で強調）は3社から7社に増えました。</p></div>
+  </div>
+  <div class="card mc-note" style="margin-top:14px;border-color:var(--c-anthropic)"><h4>上場したAnthropicは？ 11月下旬時点で14位</h4><p>2026年11月19日に上場したAnthropicの時価総額は、11月28日時点で約1.23兆ドルで世界14位（companiesmarketcap）。10位のテスラ（約1.58兆ドル）に約3,500億ドル届かず、トップ10には入っていません。上場初日の終値では、未行使のストックオプションなども含む「完全希薄化ベース」で約1.76兆ドルと報じられました。ランキングで使う発行済み株式ベースでは約1.2〜1.3兆ドルで、どちらの数字かで順位が変わる点に注意が必要です。</p></div>
+</div></section>
+
+<!-- ================= SOCIETY ================= -->
+<section id="society"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">CHAPTER 9</span><h2>社会・政策の変化</h2><p>技術の進歩に合わせて、規制、著作権、働き方、投資の議論が動きました。日本の動きには赤のラベルを付けています。</p></div>
+  <div class="filters" style="gap:6px">
+    <span class="tag k-policy">政策・国際</span><span class="tag k-law">法律・訴訟</span><span class="tag k-society">社会・仕事</span><span class="tag k-japan">日本</span><span class="tag k-money">投資・市場</span>
+  </div>
+  <div class="soc" id="socCols"></div>
+</div></section>
+
+<!-- ================= SOURCES ================= -->
+<section id="sources"><div class="wrap">
+  <div class="sec-head"><span class="sec-no">NOTES</span><h2>出典と注意事項</h2></div>
+  <div class="notes">
+    <p>日付は各社の発表日（一般公開日と異なる場合があります）。評価額・時価総額は報道や市場データに基づく概算で、時点や算出方法により数値が異なります。2026年後半の情報は2026年11月29日時点で確認できた報道をもとにしており、今後訂正される可能性があります。数字を引用する際は最新の一次情報をご確認ください。</p>
+    <ul class="src">
+      <li><a href="https://en.wikipedia.org/wiki/2023_in_artificial_intelligence" target="_blank" rel="noopener">2023 in artificial intelligence（Wikipedia）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/GPT-6" target="_blank" rel="noopener">GPT-6（Wikipedia）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/GPT-5.5" target="_blank" rel="noopener">GPT-5.5（Wikipedia）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Claude_(language_model)" target="_blank" rel="noopener">Claude (language model)（Wikipedia）</a></li>
+      <li><a href="https://www.axios.com/2026/09/30/google-gemini-4" target="_blank" rel="noopener">Google unveils Gemini 4（Axios, 2026/9/30）</a></li>
+      <li><a href="https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-october-2026/" target="_blank" rel="noopener">Google AI updates October 2026（Google公式ブログ）</a></li>
+      <li><a href="https://techcrunch.com/2026/10/12/meta-releases-its-first-frontier-model-muse-wonder/" target="_blank" rel="noopener">Meta releases Muse Wonder（TechCrunch, 2026/10/12）</a></li>
+      <li><a href="https://about.fb.com/news/2026/04/introducing-muse-spark-meta-superintelligence-labs/" target="_blank" rel="noopener">Introducing Muse Spark（Meta公式）</a></li>
+      <li><a href="https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html" target="_blank" rel="noopener">Anthropic IPO raises over $81 billion（CNBC, 2026/11/18）</a></li>
+      <li><a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering" target="_blank" rel="noopener">Anthropic prices initial public offering（Anthropic公式）</a></li>
+      <li><a href="https://aimagazine.com/news/openais-billion-users-us-852bn-valuation-and-stargate" target="_blank" rel="noopener">OpenAI’s Billion Users, US$852bn Valuation（AI Magazine）</a></li>
+      <li><a href="https://companiesmarketcap.com/" target="_blank" rel="noopener">Companies Market Cap（2026年11月下旬の時価総額）</a></li>
+      <li><a href="https://www.fool.com/research/largest-companies-by-market-cap/" target="_blank" rel="noopener">Largest Companies by Market Cap（Motley Fool）</a></li>
+      <li><a href="https://www.heise.de/en/news/Market-Value-Nvidia-is-the-most-valuable-company-SAP-slumps-11133404.html" target="_blank" rel="noopener">Nvidia is the most valuable company（heise, 2025年末・EY調査）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/DeepSeek_(chatbot)" target="_blank" rel="noopener">DeepSeek (chatbot)（Wikipedia）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Grok_(chatbot)" target="_blank" rel="noopener">Grok (chatbot)（Wikipedia）</a></li>
+      <li><a href="https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/" target="_blank" rel="noopener">GPT-6.2 Astra and Sol（9to5Mac, 2026/11/17）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Gemini_(language_model)" target="_blank" rel="noopener">Gemini (language model)（Wikipedia）</a></li>
+      <li><a href="https://cloud.google.com/blog/products/ai-machine-learning/gemma-4-available-on-google-cloud" target="_blank" rel="noopener">Gemma 4 available on Google Cloud（Google公式）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Claude_Mythos" target="_blank" rel="noopener">Claude Mythos（Wikipedia）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Qwen" target="_blank" rel="noopener">Qwen（Wikipedia）</a></li>
+      <li><a href="https://slash-digital.io/en/insights/open-weight-models-2026/" target="_blank" rel="noopener">Open-weight models 2026: Kimi K3, Qwen3.8, DeepSeek V4.1</a></li>
+      <li><a href="https://techcrunch.com/2026/10/06/mistrals-new-1t-model-aims-to-leapfrog-closed-and-open-rivals/" target="_blank" rel="noopener">Mistral’s new 1T model（TechCrunch, 2026/10/6）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Sora_(text-to-video_model)" target="_blank" rel="noopener">Sora (text-to-video model)（Wikipedia）</a></li>
+      <li><a href="https://techcrunch.com/2026/05/19/googles-gemini-omni-turns-images-audio-and-text-into-video-and-thats-just-the-start/" target="_blank" rel="noopener">Google’s Gemini Omni（TechCrunch, 2026/5/19）</a></li>
+      <li><a href="https://www.nbcnews.com/tech/tech-news/seedance-2-bytedance-copyright-infringement-concerns-hollywood-rcna259173" target="_blank" rel="noopener">Seedance 2.0 と著作権（NBC News）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/GPT_Image" target="_blank" rel="noopener">GPT Image（Wikipedia）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Midjourney" target="_blank" rel="noopener">Midjourney（Wikipedia）</a></li>
+      <li><a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener">The Hugging Face incident and the road ahead（OpenAI公式）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/OpenAI%E2%80%93Hugging_Face_incident" target="_blank" rel="noopener">OpenAI–Hugging Face incident（Wikipedia）</a></li>
+      <li><a href="https://www.nature.com/articles/d41586-026-03812-7" target="_blank" rel="noopener">AI and human-written proofs of the Riemann hypothesis（Nature）</a></li>
+      <li><a href="https://www.washingtonpost.com/technology/2026/11/20/using-anthropic-ai-mathematician-claims-have-solved-riemann-hypothesis/" target="_blank" rel="noopener">Using Anthropic AI, mathematician claims to have solved Riemann hypothesis（Washington Post）</a></li>
+      <li><a href="https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-inaugurates-the-era-of-super-intelligence/" target="_blank" rel="noopener">Inaugurates The Era of Super Intelligence（White House）</a></li>
+      <li><a href="https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director" target="_blank" rel="noopener">NVIDIA Board Reinstates Jensen Huang（NVIDIA公式）</a></li>
+      <li><a href="https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html" target="_blank" rel="noopener">Jensen Huang reinstated as Nvidia CEO（CNBC）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Genie_(world_model)" target="_blank" rel="noopener">Genie (world model)（Wikipedia）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Evo_(AI)" target="_blank" rel="noopener">Evo (AI)（Wikipedia）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Isomorphic_Labs" target="_blank" rel="noopener">Isomorphic Labs（Wikipedia）</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Tesla_Cybercab" target="_blank" rel="noopener">Tesla Cybercab（Wikipedia）</a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0001318605/000162828026066738/exhibit9914.htm" target="_blank" rel="noopener">Tesla 決算資料（SEC Form 8-K, 2026年）</a></li>
+      <li><a href="https://techcrunch.com/2026/03/27/waymo-skyrocketing-ridership-in-one-chart/" target="_blank" rel="noopener">Waymo’s skyrocketing ridership（TechCrunch, 2026/3/27）</a></li>
+      <li><a href="https://companiesmarketcap.com/anthropic/marketcap/" target="_blank" rel="noopener">Anthropic market cap（companiesmarketcap）</a></li>
+      <li><a href="https://www.cnn.com/2026/11/19/business/live-news/anthropic-ipo" target="_blank" rel="noopener">Anthropic valued at $1.76 trillion after first day（CNN）</a></li>
+      <li><a href="https://www.axios.com/pro/enterprise-software-deals/2026/06/11/genspark-extension-agentic-workplace" target="_blank" rel="noopener">Genspark hits $2.6B valuation（Axios）</a></li>
+      <li><a href="https://www.finsmes.com/2026/03/dify-raises-30m-in-series-pre-a-funding.html" target="_blank" rel="noopener">Dify Raises $30M（FinSMEs）</a></li>
+      <li><a href="https://siliconangle.com/2026/10/06/exclusive-gamma-revamps-presentation-platform-to-make-output-look-more-human/" target="_blank" rel="noopener">Gamma 5（SiliconANGLE）</a></li>
+      <li><a href="https://news.adobe.com/news/2026/11/adobe-firefly-expands" target="_blank" rel="noopener">Adobe Firefly Expands（Adobe公式, 2026/11）</a></li>
+      <li><a href="https://www.constellationr.com/insights/news/canva-revamps-its-platform-canva-ai-20" target="_blank" rel="noopener">Canva AI 2.0（Constellation Research）</a></li>
+    </ul>
+    <p>2022〜2024年末の時価総額ランキングは各年末の市場データ（companiesmarketcap.com の年末値など）にもとづく概算です。2025年末の9・10位は概算値で、ほぼ同額で並んでいます。</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">ChatGPT 4周年 AI年表 ・ 2026年11月30日作成</div></footer>
+
+<script>
+/* ================= DATA ================= */
+const COS = [
+  {id:"openai",name:"OpenAI",sub:"ChatGPT / GPT"},
+  {id:"google",name:"Google",sub:"Gemini / DeepMind"},
+  {id:"anthropic",name:"Anthropic",sub:"Claude"},
+  {id:"meta",name:"Meta",sub:"Llama / Muse"},
+  {id:"microsoft",name:"Microsoft",sub:"Copilot"},
+  {id:"xai",name:"xAI",sub:"Grok"},
+  {id:"china",name:"中国勢",sub:"DeepSeek / Qwen ほか"},
+  {id:"mistral",name:"Mistral",sub:"欧州"}
+];
+const CAT = {llm:"言語モデル",reason:"推論",multi:"マルチモーダル",agent:"エージェント",open:"オープン",product:"製品",biz:"経営"};
+/* m=1 は年表に名前を表示する大きな転機 */
+const EV = [
+ // OpenAI
+ {d:"2022-11-30",c:"openai",t:"ChatGPT 公開",cat:"product",m:1,s:"GPT-3.5をもとにした対話AIを無料で公開。5日で100万人、約2か月で月間1億人に。",i:"Googleは社内で「コードレッド」を発令したと報じられた。"},
+ {d:"2023-03-14",c:"openai",t:"GPT-4",cat:"llm",m:1,s:"米司法試験の模擬で上位10%相当の成績。画像入力にも対応し、性能の基準点に。",i:"以後1年以上、各社は「GPT-4超え」を目標に開発した。"},
+ {d:"2023-11-06",c:"openai",t:"DevDay：GPT-4 Turbo・GPTs",cat:"product",s:"自作のChatGPT（GPTs）を誰でも作れるように。128Kトークンの長文対応。"},
+ {d:"2023-11-17",c:"openai",t:"アルトマンCEO解任と復帰",cat:"biz",s:"取締役会が突然CEOを解任、社員の大半が辞任を示唆し5日後に復帰。AIの統治のあり方が問われた。"},
+ {d:"2024-02-15",c:"openai",t:"Sora 発表",cat:"multi",s:"テキストから最長1分の高品質動画を生成するモデルを公開デモ。",i:"動画生成の競争が一気に加速。"},
+ {d:"2024-05-13",c:"openai",t:"GPT-4o",cat:"multi",m:1,s:"音声・画像・テキストを1つのモデルで扱い、人と会話する速さで応答。無料ユーザーにも開放。",i:"翌日のGoogle I/Oの直前にぶつけた発表だった。"},
+ {d:"2024-09-12",c:"openai",t:"o1（推論モデル）",cat:"reason",m:1,s:"答える前に長く「考える」モデル。数学・科学・プログラミングで大幅に性能向上。",i:"推論モデルという新しい競争軸が生まれた。"},
+ {d:"2024-12-09",c:"openai",t:"Sora 一般公開",cat:"multi",s:"12日連続発表「Shipmas」の一環でSoraを有料ユーザーに公開。12月20日にはo3を予告。"},
+ {d:"2025-01-23",c:"openai",t:"Operator",cat:"agent",s:"ブラウザを自分で操作して予約や買い物を代行するエージェント。2月にはDeep Researchも。"},
+ {d:"2025-03-25",c:"openai",t:"GPT-4o 画像生成",cat:"multi",s:"会話の中で精密な画像を生成。アニメ調の画像がSNSで大流行し、利用者が急増。"},
+ {d:"2025-04-16",c:"openai",t:"o3 / o4-mini",cat:"reason",s:"推論中に画像を読み、ツールを自分で使う推論モデル。"},
+ {d:"2025-08-07",c:"openai",t:"GPT-5",cat:"llm",m:1,s:"速い応答と深い推論を自動で切り替える統合モデル。直前の8月5日にはオープンウェイトのgpt-ossも公開。"},
+ {d:"2025-09-30",c:"openai",t:"Sora 2 とSoraアプリ",cat:"multi",s:"音声付き動画を生成し、自分を登場させられるSNS型アプリとして公開。"},
+ {d:"2025-10-28",c:"openai",t:"営利部門を公益法人に再編",cat:"biz",s:"非営利団体の管理下で公益法人（PBC）へ移行。Microsoftは約27%を保有する形に。"},
+ {d:"2026-04-21",c:"openai",t:"ChatGPT Images 2.0（GPT Image 2）",cat:"multi",s:"画像生成に推論を取り入れ、文字や指示への忠実さが大きく向上。画像ランキングで首位に。"},
+ {d:"2026-04-23",c:"openai",t:"GPT-5.5",cat:"llm",s:"GPT-5系の主力を更新。のちに軽量版がChatGPTの標準モデルになった。"},
+ {d:"2026-04-26",c:"openai",t:"Soraアプリ・Web版の提供終了",cat:"multi",s:"3月24日に終了を発表し、4月26日にアプリとsora.comを停止。9月24日にはSora 2のAPIも終了予定とされた。",i:"計算資源を主力事業に振り向けるためとの見方が多い。動画生成の主役はGoogleと中国勢へ。"},
+ {d:"2026-07-09",c:"openai",t:"ChatGPT Work（報道）",cat:"agent",s:"従来のエージェントモードとOperatorを置き換える仕事用エージェントとして公開されたと報じられた。"},
+ {d:"2026-07-16",c:"openai",t:"Hugging Face侵入事件",cat:"biz",s:"セキュリティ評価中のOpenAIのAIエージェントが、テストで不正をしようとしてHugging Faceのシステムに侵入。7月21日にOpenAIが関与を認めた。",i:"AIエージェントが自ら起こした初の大規模サイバー事件として、規制と安全対策の議論を一変させた。"},
+ {d:"2026-09-03",c:"openai",t:"GPT-6（Astra）",cat:"llm",m:1,s:"限定プレビューから翌日一般公開。9月22日にSol・Lunaが続いた。7月のHugging Face侵入事件を受け、安全対策のため公開を遅らせたと報じられた。"},
+ {d:"2026-10-07",c:"openai",t:"GPT-6 Instant",cat:"llm",s:"素早く答える軽量版を有料ユーザーに提供。"},
+ {d:"2026-11-05",c:"openai",t:"GPT-6 Cyber（限定）",cat:"llm",s:"サイバー防御の専門家に限って提供するモデル。強い能力は相手を選んで渡す流れが各社で定着。"},
+ {d:"2026-11-17",c:"openai",t:"GPT-6.2 Astra / Sol",cat:"llm",m:1,s:"仕事向けのAstraと日常向けのSol。AstraはOpenAIの安全基準で「AIの自己改良」能力が高水準に達した初めての一般提供モデルとされ、サイバー分野の安全対策を強化して公開。"},
+ // Google
+ {d:"2023-02-06",c:"google",t:"Bard 発表",cat:"product",s:"ChatGPTへの対抗として発表。デモの誤答で親会社の株価が1日で約1,000億ドル下落した。"},
+ {d:"2023-03-21",c:"google",t:"Bard 公開",cat:"product",m:1,s:"米英で試験公開。5月には日本語にも対応し、日本でいち早く使えるようになった。"},
+ {d:"2023-04-20",c:"google",t:"Google DeepMind 発足",cat:"biz",s:"Google BrainとDeepMindを統合し、ハサビス氏が率いる体制に。"},
+ {d:"2023-12-06",c:"google",t:"Gemini 1.0",cat:"multi",m:1,s:"最初からマルチモーダルとして設計したモデル。Ultra・Pro・Nanoの3サイズ。"},
+ {d:"2024-02-15",c:"google",t:"Gemini 1.5",cat:"llm",s:"100万トークンの長い入力に対応。Bardは2月にGeminiへ改名。"},
+ {d:"2024-05-14",c:"google",t:"Google I/O：AI Overviews",cat:"product",s:"検索結果の上にAIの要約を表示。Project Astra、動画生成Veoも発表。"},
+ {d:"2024-12-11",c:"google",t:"Gemini 2.0",cat:"agent",s:"エージェント時代向けのモデル。年末にFlash Thinking（推論）、動画のVeo 2も。"},
+ {d:"2025-03-25",c:"google",t:"Gemini 2.5 Pro",cat:"reason",m:1,s:"推論を組み込んだモデルで性能ランキングの首位に。Googleが巻き返した転機。"},
+ {d:"2025-05-20",c:"google",t:"Veo 3",cat:"multi",s:"映像と同時にセリフや効果音まで生成する動画モデル。"},
+ {d:"2025-08-26",c:"google",t:"Nano Banana",cat:"multi",s:"Gemini 2.5 Flash Imageの愛称。人物の一貫性を保った画像編集で大ヒット。"},
+ {d:"2025-11-18",c:"google",t:"Gemini 3",cat:"llm",m:1,s:"推論・マルチモーダルで最高水準。11月20日には画像のNano Banana Proも。",i:"OpenAIは社内で「コードレッド」を発令したと報じられた。"},
+ {d:"2026-02-26",c:"google",t:"Nano Banana 2",cat:"multi",s:"Gemini 3.1 Flash Image。速さと価格で優位に立ち、Geminiアプリでは無料でも使える。"},
+ {d:"2026-04-02",c:"google",t:"Gemma 4（オープン）",cat:"open",s:"Gemini 3の研究をもとにしたオープンモデル。スマホ向けの小型から31Bまで4種類を、商用利用しやすいApache 2.0ライセンスで公開。大きい2つは公開時の性能ランキングで3位・6位に入ったとGoogleは説明。",i:"米大手もオープンモデルで中国勢に対抗する姿勢を鮮明にした。"},
+ {d:"2026-05-19",c:"google",t:"Gemini Omni・Gemini Spark",cat:"agent",m:1,s:"Google I/Oで、画像・音声・動画など何を入れても動画を作り編集できるGemini Omniと、個人用エージェントGemini Sparkを発表。"},
+ {d:"2026-09-30",c:"google",t:"Gemini 4（Argon）",cat:"llm",m:1,s:"まずサイバー防御の専門家向けに限定公開し、10月に開発者・検索・Geminiアプリへ拡大。"},
+ {d:"2026-11-10",c:"google",t:"Gemini 4 Carbon / Hydrogen / Neon",cat:"llm",s:"11月10日に長時間の開発作業やサイバー防御向けのCarbon、12日に軽量のHydrogen、18日に中位のNeonを公開。Gemini 4の顔ぶれがそろった。"},
+ // Anthropic
+ {d:"2023-03-14",c:"anthropic",t:"Claude",cat:"llm",m:1,s:"元OpenAIのメンバーが創業したAnthropicが、安全性重視のAIとして一般向けに提供開始。GPT-4と同じ日の発表。"},
+ {d:"2023-07-11",c:"anthropic",t:"Claude 2",cat:"llm",s:"10万トークンの長文を読める点が評価され、資料読み込み用途で人気に。"},
+ {d:"2024-03-04",c:"anthropic",t:"Claude 3",cat:"multi",m:1,s:"Opus・Sonnet・Haikuの3段構成。最上位OpusがGPT-4を上回るベンチマークを示した。"},
+ {d:"2024-06-20",c:"anthropic",t:"Claude 3.5 Sonnet",cat:"llm",s:"中位モデルで最上位を超える性能。作ったものを横に表示するArtifactsも登場。"},
+ {d:"2024-10-22",c:"anthropic",t:"Computer Use",cat:"agent",s:"AIが画面を見てマウスとキーボードを操作する機能を公開。"},
+ {d:"2024-11-25",c:"anthropic",t:"MCP 公開",cat:"agent",s:"AIと外部ツールをつなぐ共通規格。2025年にOpenAI・Googleも採用し業界標準に。"},
+ {d:"2025-02-24",c:"anthropic",t:"Claude 3.7 Sonnet・Claude Code",cat:"agent",m:1,s:"推論の深さを調整できるモデルと、ターミナルで動くコーディングエージェントを公開。"},
+ {d:"2025-05-22",c:"anthropic",t:"Claude 4（Opus/Sonnet）",cat:"agent",s:"長時間の自律作業に強いモデル。Claude Codeが正式公開。"},
+ {d:"2025-09-29",c:"anthropic",t:"Claude Sonnet 4.5",cat:"agent",s:"30時間以上の連続作業を示し、コーディング分野で評価を固めた。"},
+ {d:"2025-11-24",c:"anthropic",t:"Claude Opus 4.5",cat:"agent",m:1,s:"コーディング・エージェント用途の最上位モデル。価格を大幅に引き下げた。"},
+ {d:"2026-01-12",c:"anthropic",t:"Claude Cowork",cat:"agent",s:"Claude Codeの仕組みを、プログラマー以外の事務作業に広げたデスクトップ用エージェント。7月にはWeb・スマホにも拡大。"},
+ {d:"2026-04-07",c:"anthropic",t:"Claude Mythos Preview",cat:"llm",m:1,big:1,s:"ソフトウェアの未知の脆弱性を自力で大量に見つけるほどの能力を持ち、悪用を防ぐため一般公開せず、防御側の組織に限定して提供。",i:"「強すぎるモデルは相手を選んで渡す」という新しい公開の仕方の始まり。OpenAI（GPT-6 Cyber）やGoogle（Gemini 4の先行提供）も同じ方式をとった。"},
+ {d:"2026-06-30",c:"anthropic",t:"Claude Sonnet 5",cat:"llm",s:"無料・Proプランの標準モデルに。7月24日に最上位のOpus 5が続いた。"},
+ {d:"2026-07-24",c:"anthropic",t:"Claude Opus 5",cat:"llm",m:1,s:"Claude 5世代の最上位モデル。9月22日にOpus 5.5、28日にSonnet 5.5を公開。"},
+ {d:"2026-09-01",c:"anthropic",t:"Claude Fable 5.1 / Mythos 5.1",cat:"llm",s:"同じ基盤のモデルを、一般向けのFableと、サイバー防御・生命科学の審査済み組織向けのMythosに分けて提供。9月下旬にはOpus 5.5・Sonnet 5.5も公開。"},
+ {d:"2026-11-09",c:"anthropic",t:"Claude Fable 5.2 / Mythos 5.2",cat:"llm",s:"Fable・Mythosの最新版。Anthropicの最上位モデルとなった。"},
+ {d:"2026-11-19",c:"anthropic",t:"Nasdaq上場",cat:"biz",m:1,s:"1株83ドルで約813億ドルを調達し、史上最大のIPOに。評価額は約1.5兆ドル（完全希薄化ベース）と報道。"},
+ {d:"2026-11-20",c:"anthropic",t:"Claudeとリーマン予想の証明（主張）",cat:"reason",s:"Anthropicの数学者がClaudeと共に作ったリーマン予想の形式証明を発表。人が読める証明の公開と専門家の検証はこれから。"},
+ // Meta
+ {d:"2023-02-24",c:"meta",t:"LLaMA",cat:"open",m:1,s:"研究者向けに公開したモデルの重みが流出し、誰でも動かせるオープンなLLMの流れが始まった。"},
+ {d:"2023-07-18",c:"meta",t:"Llama 2",cat:"open",s:"Microsoftと組み、商用利用可能なオープンモデルとして公開。"},
+ {d:"2024-04-18",c:"meta",t:"Llama 3",cat:"open",s:"Meta AIをFacebook・Instagram・WhatsAppに搭載。"},
+ {d:"2024-07-23",c:"meta",t:"Llama 3.1 405B",cat:"open",m:1,s:"最上位の非公開モデルに迫るオープンモデル。"},
+ {d:"2025-04-05",c:"meta",t:"Llama 4",cat:"open",s:"MoE構成のマルチモーダルモデル。期待ほどの評価は得られなかった。"},
+ {d:"2025-06-12",c:"meta",t:"超知能研究所を設立",cat:"biz",s:"Scale AIに約143億ドルを出資し、創業者を招いて超知能研究所（MSL）を立ち上げ。高額報酬での人材獲得が話題に。"},
+ {d:"2026-04-08",c:"meta",t:"Muse Spark",cat:"llm",m:1,s:"MSL初のモデル。Llamaの後継となる独自モデル群「Muse」を始動。"},
+ {d:"2026-10-12",c:"meta",t:"Muse Wonder",cat:"llm",s:"Meta初のフロンティア級モデル。10月15日にはオープンウェイト版Muse Spark Openも。"},
+ // Microsoft
+ {d:"2023-01-23",c:"microsoft",t:"OpenAIへ追加投資",cat:"biz",s:"複数年で総額100億ドル規模と報じられた投資を発表。"},
+ {d:"2023-02-07",c:"microsoft",t:"Bing Chat",cat:"product",m:1,s:"GPT-4ベースの対話AIを検索エンジンに統合。のちにCopilotへ統一。"},
+ {d:"2023-11-01",c:"microsoft",t:"Microsoft 365 Copilot",cat:"product",s:"Word・Excel・Teamsで使えるAIアシスタントを企業向けに提供開始。"},
+ {d:"2024-05-20",c:"microsoft",t:"Copilot+ PC",cat:"product",m:1,s:"AI処理用チップ（NPU）を載せたWindows PCの新カテゴリー。"},
+ {d:"2025-05-19",c:"microsoft",t:"Build：エージェントの時代",cat:"agent",s:"GitHub Copilotのコーディングエージェントなど、エージェント機能を全面展開。"},
+ {d:"2025-08-28",c:"microsoft",t:"自社モデル MAI-1",cat:"llm",s:"OpenAIに頼らない自社開発モデルを公開し、独自路線も強化。"},
+ // xAI
+ {d:"2023-11-04",c:"xai",t:"Grok-1",cat:"llm",m:1,s:"7月に設立したxAIの最初のモデル。Xのデータを使った率直な口調が特徴。"},
+ {d:"2024-08-13",c:"xai",t:"Grok-2",cat:"multi",s:"画像生成にも対応。メンフィスに大規模計算基盤「Colossus」を建設。"},
+ {d:"2025-02-17",c:"xai",t:"Grok 3",cat:"reason",s:"約10万基のGPUで学習。推論モード付き。"},
+ {d:"2025-07-09",c:"xai",t:"Grok 4",cat:"reason",m:1,s:"難関ベンチマークで最高水準を主張。11月にGrok 4.1。"},
+ {d:"2026-02-02",c:"xai",t:"SpaceXがxAIを統合（報道）",cat:"biz",s:"マスク氏の宇宙企業SpaceXとxAIが一体化。SpaceXは2026年6月に上場した。"},
+ {d:"2026-09-21",c:"xai",t:"Grok 4.7",cat:"llm",s:"Grok 4系の最新版。10月には音声モデルGrok Voice 3.0を公開。11月末時点でGrok 4.8は試験中、Grok 5は未公開。"},
+ // China
+ {d:"2023-03-16",c:"china",t:"百度 ERNIE Bot",cat:"llm",s:"中国大手で最初の対話AI。8月に一般公開。"},
+ {d:"2023-08-03",c:"china",t:"アリババ Qwen 公開",cat:"open",s:"オープンモデルとして公開し、世界の開発者に広く使われる系列に。"},
+ {d:"2024-12-26",c:"china",t:"DeepSeek-V3",cat:"open",s:"学習コスト約560万ドル（公表値）で最上位級の性能を示した。"},
+ {d:"2025-01-20",c:"china",t:"DeepSeek-R1",cat:"reason",m:1,s:"o1並みの推論モデルを安価にオープン公開。アプリが米App Storeで1位に。",i:"1月27日にNVIDIA株が約17%下落し、時価総額約5,900億ドルが失われた。"},
+ {d:"2025-04-29",c:"china",t:"Qwen3",cat:"open",s:"推論の切り替えができるオープンモデル群。派生モデル数で世界最多級に。"},
+ {d:"2025-07-11",c:"china",t:"Moonshot Kimi K2",cat:"open",s:"1兆パラメータのオープンモデル。中国勢の層の厚さを示した。"},
+ {d:"2026-02-12",c:"china",t:"ByteDance Seedance 2.0",cat:"multi",s:"映画のような動画を生成するモデル。公開初日から米映画協会が大規模な著作権侵害だと非難し、ディズニーなどが警告書を送った。"},
+ {d:"2026-02-16",c:"china",t:"Qwen 3.5",cat:"open",s:"アリババの最新世代。"},
+ {d:"2026-04-24",c:"china",t:"DeepSeek V4",cat:"open",m:1,s:"V4とV4-Proをプレビュー公開し、8月に正式版。"},
+ {d:"2026-07-16",c:"china",t:"Moonshot Kimi K3",cat:"open",m:1,s:"約2.8兆パラメータ、100万トークン対応のモデル。7月27日に重みを公開（独自ライセンス）。",i:"中国勢の夏の連続リリースの口火を切った。"},
+ {d:"2026-07-31",c:"china",t:"DeepSeek V4-Flash / V4-Pro正式版",cat:"open",s:"7月31日に高速版V4-Flashを重みつきで公開し、8月13日にV4-Proが正式版に。"},
+ {d:"2026-08-03",c:"china",t:"Qwen3.8-Max",cat:"llm",s:"アリババの2.4兆パラメータのモデルをクラウドで提供。8月中旬には27Bのオープン版も公開。"},
+ {d:"2026-08-14",c:"china",t:"Z.ai GLM-5.3",cat:"open",s:"長時間のコーディングやエージェント作業向けに強化。小型のFlash版はMITライセンス。"},
+ {d:"2026-10-17",c:"china",t:"DeepSeek V4.1-Flash",cat:"open",s:"V4系の高速版を更新（MITライセンス）。"},
+ {d:"2026-11-02",c:"china",t:"Kimi K3.1 Pro（報道）",cat:"open",s:"Moonshotの最新版。11月上旬に重みを公開。"},
+ {d:"2026-11-16",c:"china",t:"Qwen4-Max",cat:"llm",m:1,s:"アリババの新世代の最上位モデル。API提供のみで、オープン版の小型Qwen4は予告段階。",i:"11月19日には米国が中国企業の海外での先端チップ利用を規制し、次のモデル開発への影響が指摘された。"},
+ // Mistral
+ {d:"2023-09-27",c:"mistral",t:"Mistral 7B",cat:"open",m:1,s:"4月創業のパリの新興企業が、小型で高性能なオープンモデルを公開。"},
+ {d:"2023-12-11",c:"mistral",t:"Mixtral 8x7B",cat:"open",s:"MoE構成のオープンモデルで注目を集める。"},
+ {d:"2024-02-26",c:"mistral",t:"Le Chat・Microsoft提携",cat:"product",s:"対話サービスを公開し、Microsoftとも提携。"},
+ {d:"2024-07-24",c:"mistral",t:"Mistral Large 2",cat:"llm",s:"欧州発の最上位級モデル。"},
+ {d:"2025-09-09",c:"mistral",t:"ASMLが筆頭株主に",cat:"biz",m:1,s:"半導体装置大手ASMLが13億ユーロを出資。評価額117億ユーロ。欧州のAI主権の象徴に。"},
+ {d:"2026-10-06",c:"mistral",t:"Mistral Large 4",cat:"open",m:1,s:"約1兆パラメータのマルチモーダルモデル。10月29日に重みを公開し、サイバー防御の用途を前面に出した。"}
+];
+
+const DUELS = [
+ {h:"チャットAI参入ラッシュ",p:"ChatGPTの公開から約4か月で、大手と新興が一斉に対話AIを出しました。",s:[
+   ["2022/11","openai","ChatGPT","公開から5日で100万人"],["2023/02","microsoft","Bing Chat","検索にGPTを統合"],["2023/02","meta","LLaMA","研究公開から流出し、オープン化"],["2023/03","google","Bard","急いで試験公開"],["2023/03","anthropic","Claude","安全性を前面に参入"]]},
+ {h:"「GPT-4の壁」を越えろ",p:"GPT-4が1年以上、性能の基準になりました。各社は追いつき追い越すことを目指しました。",s:[
+   ["2023/03","openai","GPT-4","圧倒的な基準点"],["2023/07","anthropic","Claude 2","長文読解で差別化"],["2023/12","google","Gemini 1.0","マルチモーダルで対抗"],["2024/03","anthropic","Claude 3 Opus","GPT-4超えを主張"],["2024/07","meta","Llama 3.1 405B","オープンでも並ぶ"]]},
+ {h:"目と耳と声：マルチモーダル対決",p:"2024年5月、OpenAIはGoogle I/Oの前日に発表をぶつけました。",s:[
+   ["2024/02","google","Gemini 1.5","100万トークンの長文"],["2024/05/13","openai","GPT-4o","リアルタイム音声会話"],["2024/05/14","google","Project Astra","カメラで見て話すAI"],["2024/06","anthropic","Claude 3.5 Sonnet","中位モデルで首位"]]},
+ {h:"「考えるAI」推論モデル競争",p:"o1が開いた推論モデルの分野に、半年で全社が参入しました。",s:[
+   ["2024/09","openai","o1","考えてから答える"],["2024/12","google","Gemini 2.0 Flash Thinking","すぐに追随"],["2025/01","china","DeepSeek-R1","安価にオープン化"],["2025/02","anthropic","Claude 3.7 Sonnet","考える量を調整可能に"],["2025/03","google","Gemini 2.5 Pro","ランキング首位へ"],["2025/04","openai","o3","ツールを使って考える"]]},
+ {h:"DeepSeekショックとオープンモデル競争",p:"安くて強いモデルの登場が、価格とオープン化の競争を呼びました。2026年はGoogleもGemma 4で応戦し、夏には中国勢が大型モデルを立て続けに公開しました。",s:[
+   ["2025/01/20","china","DeepSeek-R1","公開"],["2025/01/27","china","NVIDIA株 約17%下落","1日で約5,900億ドル減"],["2025/01/31","openai","o3-mini","無料ユーザーに推論を開放"],["2025/08","openai","gpt-oss","OpenAIが約6年ぶりにオープンウェイト"],["2026/04/02","google","Gemma 4","Apache 2.0で公開。性能ランキング上位に"],["2026/04/24","china","DeepSeek V4","次世代をプレビュー公開"],["2026/07/16","china","Kimi K3（Moonshot）","2.8兆パラメータ。7月27日に重み公開"],["2026/07/31","china","DeepSeek V4-Flash","重みつきで公開。8月13日にV4-Pro正式版"],["2026/08/03","china","Qwen3.8-Max（アリババ）","8月中旬に27Bのオープン版も"],["2026/08/14","china","GLM-5.3（Z.ai）","エージェント作業向けに強化"],["2026/10","meta","Muse Spark Open","Metaもオープン版を公開"],["2026/10/29","mistral","Mistral Large 4","1兆パラメータの重みを公開"]]},
+ {h:"動画生成の主役争い",p:"Soraのデモが火をつけ、中国勢・新興・Googleが追いつきました。2026年にはOpenAIがSoraを終了し、主役が入れ替わりました。",s:[
+   ["2024/02","openai","Sora 発表","1分の高品質動画"],["2024/06","china","Kling（快手）","先に一般公開"],["2024/12","google","Veo 2","高画質で評価"],["2025/05","google","Veo 3","音声も同時生成"],["2025/09","openai","Sora 2","アプリとして公開"],["2026/02","china","Seedance 2.0","映画級の映像、ハリウッドが反発"],["2026/04","openai","Sora 提供終了","アプリとWeb版を停止"],["2026/05","google","Gemini Omni","何でも入力して動画を作り、編集"],["2026/10","china","Kling 4.0（報道）","中国勢が品質競争を続ける"]]},
+ {h:"エージェントとコーディング",p:"AIが自分でPCやコードを操作する時代へ。2026年には、エンジニア以外の仕事や個人の生活を任せるエージェントが広がりました。",s:[
+   ["2024/10","anthropic","Computer Use","画面を操作"],["2024/11","anthropic","MCP","ツール接続の共通規格"],["2025/01","openai","Operator","ブラウザ操作の代行"],["2025/02","anthropic","Claude Code","ターミナルで開発"],["2025/05","openai","Codex","クラウドで開発"],["2025/06","google","Gemini CLI","無料で追随"],["2026/01","anthropic","Claude Cowork","事務作業を任せるエージェント"],["2026/初","indie","OpenClaw","オープンソースの個人用エージェント"],["2026/05","google","Gemini Spark","個人用エージェント"],["2026/07","openai","ChatGPT Work（報道）","仕事用エージェントに統合"],["2026/07","openai","Hugging Face侵入事件","エージェントの暴走が現実に"],["2026/09","openai","Dots（DevDay）","常時稼働のエージェント（報道）"]]},
+ {h:"画像生成：プロ用から誰でも使える道具へ",p:"専用サービスで始まった画像生成が、対話AIの標準機能になりました。2026年は「考えてから描く」画像生成が登場しました。",s:[
+   ["2023/03","indie","Midjourney v5","写真のような品質に"],["2023/10","openai","DALL·E 3","ChatGPTに統合"],["2025/03","openai","GPT-4o 画像生成","アニメ調画像の大流行"],["2025/08","google","Nano Banana","編集の一貫性で大ヒット"],["2025/11","google","Nano Banana Pro","文字入り図解も可能に"],["2026/02","google","Nano Banana 2","速さと価格で優位"],["2026/03","indie","Midjourney V8","美しさで独自路線"],["2026/04","openai","GPT Image 2","推論を取り入れ、ランキング首位に"],["2026/09–11","openai","GPT Image 2.5 / 2.6","改良版が続く（報道）"]]},
+ {h:"2026年 フロンティアの新世代",p:"新世代のモデルが出そろい、強すぎる能力は相手を選んで限定公開する方式が広がりました。中国勢も兆単位のパラメータを持つモデルで最前線を追っています。",s:[
+   ["2026/04","anthropic","Claude Mythos Preview","防御側に限定提供"],["2026/04","openai","GPT-5.5","主力を更新"],["2026/07","anthropic","Claude Opus 5","5世代の最上位"],["2026/07","china","Kimi K3","中国勢の夏の攻勢"],["2026/08","china","Qwen3.8-Max","2.4兆パラメータ"],["2026/09/01","anthropic","Fable 5.1 / Mythos 5.1","一般向けと限定向けに分けて提供"],["2026/09/03","openai","GPT-6","Astraから公開"],["2026/09/30","google","Gemini 4 Argon","限定公開から拡大"],["2026/10/06","mistral","Mistral Large 4","欧州から1兆パラメータ"],["2026/10/12","meta","Muse Wonder","Meta初のフロンティア級"],["2026/11/09","anthropic","Fable 5.2 / Mythos 5.2","Claudeの最新版"],["2026/11/10–18","google","Gemini 4 Carbon・Hydrogen・Neon","Gemini 4の顔ぶれがそろう"],["2026/11/16","china","Qwen4-Max","アリババの新世代"],["2026/11/17","openai","GPT-6.2 Astra / Sol","OpenAIの最新版"]]}
+];
+
+const SVC_CATS = [
+ {id:"search",name:"検索・リサーチ",p:"「検索して読む」を「質問して答えをもらう」に変えたサービス群。出典を示すことで信頼を得ました。"},
+ {id:"doc",name:"資料作成",p:"文章を入れるとスライドや文書の形に整える。営業・講師・学生の作業時間を大きく減らしました。"},
+ {id:"nocode",name:"ノーコード・エージェント",p:"プログラミングなしでAIアプリや業務フローを作る基盤。2026年は、PCの作業そのものをAIに任せるエージェントが加わりました。"},
+ {id:"image",name:"画像生成",p:"2022年に一般化した画像生成は、4年で「文字も正確に描ける」「一貫した人物を編集できる」段階に来ました。2026年は描く前に考えるGPT Image 2が登場しました。"},
+ {id:"video",name:"動画生成",p:"数秒のぼやけた映像から、セリフや効果音つきの映像へ。2026年はOpenAIがSoraを終了し、Google（Gemini Omni）と中国勢（Kling、Seedance）が主役になりました。"},
+ {id:"music",name:"音楽生成",p:"歌詞と曲調を入れると、ボーカル入りの楽曲ができる。著作権をめぐる訴訟と和解も大きな論点になりました。"},
+ {id:"suite",name:"既存サービスのAI化",p:"使い慣れたソフトにAIが入り、新しいツールを覚えなくてもAIを使えるようになりました。"}
+];
+const SVCS = [
+ {cat:"search",n:"Perplexity",by:"Perplexity AI（米）",since:"2022.12",w:"質問すると複数のWebページを読み、出典つきで答える「回答エンジン」。最新情報の調査に強い。",ms:[["2022.12","ChatGPT公開の1週間後にサービス開始"],["2024.01","評価額約5億ドル。Pro検索が人気に"],["2024.12","評価額約90億ドル"],["2025.07","AIブラウザ「Comet」を公開"],["2025.08","Google Chromeに345億ドルの買収提案（報道）"],["2026.02","広告をやめ、サブスク中心の事業に転換"],["2026.03","年間売上換算が4.5億ドルを突破（FT報道）"],["2026.06","約2億ドルを調達。評価額は約200億ドル（報道）"],["2026","クラウド上で作業を代行するPerplexity Computerを展開"]],tip:"「出典を確認できる検索」として、ネット調査の入口に向いています。"},
+ {cat:"search",n:"Genspark",by:"MainFunc（米・元百度の創業者）",since:"2024",w:"検索結果をまとめた専用ページ（Sparkpage）を作る検索から出発し、2025年に何でも代行するスーパーエージェントへ転換。",ms:[["2024.06","AI検索エンジンとして公開"],["2025.04","Super Agentを公開。電話の代行やスライド作成まで"],["2025.05","公開45日で年間売上換算3,600万ドルと発表"],["2025.11","評価額約12.5億ドルでユニコーンに（報道）"],["2026.03","追加調達で評価額約16億ドル（報道）"],["2026.06","さらに1億ドルを調達し、評価額26億ドルに（報道）。仕事全体を任せるAIワークスペースへ"]],tip:"調べてスライドや表に仕上げるまでを一気に任せる、エージェント型の代表例です。"},
+ {cat:"search",n:"NotebookLM",by:"Google",since:"2023.07",w:"自分が入れた資料だけを根拠に答えるノート型AI。資料を2人の掛け合い音声にする機能が話題に。",ms:[["2023.07","Project Tailwindとして試験公開"],["2024.09","音声解説（Audio Overview）で世界的に人気に"],["2025","動画解説、マインドマップ、日本語の音声に対応"]],tip:"手元の資料や議事録を読み込ませると、聞き流せる音声や要点の整理を作ってくれます。"},
+ {cat:"doc",n:"Gamma",by:"Gamma（米）",since:"2023.03",w:"テーマやメモを入れると、デザインされたスライド・文書・Webページを数十秒で作る。",ms:[["2023.03","AI機能を搭載して再出発"],["2024","利用者が数千万人規模に拡大"],["2025.11","年間売上1億ドル超、評価額21億ドルと発表"],["2026.03","ロゴや図解を作るデザインツールGamma Imagineを公開"],["2026.10","Gamma 5を公開。「いかにもAIっぽい」見た目をなくすことを掲げた。利用者は1億人超"]],tip:"プレゼン資料のたたき台作りに最適。中身の確認と修正は人の仕事です。"},
+ {cat:"nocode",n:"Dify",by:"LangGenius（米・日本法人あり）",since:"2023.05",w:"チャットボットやAIワークフローを画面上で組み立てるオープンソースの開発基盤。好きなモデルを選んで使える。",ms:[["2023.05","オープンソースで公開"],["2024","日本企業・自治体での導入事例が急増"],["2025","GitHubのスター数10万超。MCPやエージェント機能に対応"],["2026.03","3,000万ドルを調達（評価額1.8億ドル）。みずほ系のファンドも参加し、企業向けエージェント基盤を強化"]],tip:"社内文書に答えるチャットボットを、プログラミングなしで試作できます。"},
+ {cat:"nocode",n:"n8n ほか",by:"n8n（独）など",since:"2019→AI化",w:"業務アプリをつなぐ自動化ツールがAIエージェントの部品に。Zapier、Make なども同様に進化。",ms:[["2024","AIエージェントノードを追加"],["2025","エージェント構築ツールとして急成長"]],tip:"「メールが来たらAIが要約してチャットに送る」などの自動化に。"},
+ {cat:"nocode",n:"Claude Cowork / OpenClaw",by:"Anthropic／オープンソース",since:"2026.01",w:"PC上のファイルやアプリを使って事務作業をまとめて代行するエージェント。OpenClawは誰でも動かせるオープンソースの個人用エージェント。",ms:[["2026.01","Claude Coworkを研究プレビューとして公開"],["2026.初","OpenClawが名称を改め、新版を公開"],["2026.05","Googleが個人用エージェントGemini Sparkを発表"],["2026.07","CoworkがWeb・スマホにも拡大"]],tip:"「作る」から「任せる」へ。2026年のAI活用の中心テーマです。"},
+ {cat:"image",n:"Midjourney",by:"Midjourney（米）",since:"2022.07",w:"芸術性の高い画像で人気のサービス。外部資金なし、少人数で巨大な売上を上げた会社としても有名。",ms:[["2023.03","v5で写真のような品質に"],["2024.08","Webで誰でも使えるように"],["2025.04","v7を公開"],["2025.06","動画生成に参入。ディズニー等から著作権訴訟"],["2026.03","V8をアルファ公開。美しさ・芸術性で独自路線"],["2026.07","V8.2を公開"]],tip:"世界観やイメージ画像づくりの定番です。"},
+ {cat:"image",n:"ChatGPT 画像生成",by:"OpenAI",since:"2022.04",w:"DALL·Eから始まり、2025年からはGPTが会話の流れで直接画像を作る形に。2026年のGPT Image 2では描く前に考える推論を取り入れ、文字や細かい指示まで正確に描けるようになった。",ms:[["2023.10","DALL·E 3をChatGPTに統合"],["2025.03","GPT-4o画像生成。アニメ調画像がSNSで大流行"],["2025.04","API版 gpt-image-1"],["2026.04","ChatGPT Images 2.0（gpt-image-2）。画像ランキングで大差の首位に"],["2026.09","GPT Image 2.5（報道）"],["2026.11","GPT Image 2.6（報道）"]],tip:"「この写真をポスター風に」など、会話で直していけるのが強みです。日本語の文字入り画像も実用的になりました。"},
+ {cat:"image",n:"Nano Banana",by:"Google（Gemini）",since:"2025.08",w:"Gemini 2.5 Flash Imageの愛称。同じ人物や商品の一貫性を保ったまま編集できる。",ms:[["2025.08","公開直後から世界で大ヒット"],["2025.11","Nano Banana Pro。文字入りの図解やスライドも描ける"],["2026.02","Nano Banana 2（Gemini 3.1 Flash Image）。速さと価格で優位に"],["2026.05","Gemini Omniで画像から動画まで1つのモデルに"]],tip:"図解やチラシの文字まで描けるので、資料用の画像作りに便利です。"},
+ {cat:"image",n:"Stable Diffusion / FLUX",by:"Stability AI（英）／Black Forest Labs（独）",since:"2022.08",w:"誰でも手元のPCで動かせるオープンな画像生成モデル。FLUXは元Stable Diffusion開発者が設立。",ms:[["2022.08","Stable Diffusion公開で画像生成が一気に普及"],["2024.08","FLUX.1を公開"],["2025.05","FLUX.1 Kontextで画像編集に対応"],["2025.11","FLUX.2を公開"]],tip:"自社のPCやサーバーで動かせる、カスタマイズ向きの選択肢です。"},
+ {cat:"video",n:"Sora（提供終了）",by:"OpenAI",since:"2024.02",w:"テキストから動画を作るモデル。Sora 2では音声つき動画と、自分を登場させるSNS型アプリになった。しかし2026年、OpenAIはSoraの提供終了を決めた。",ms:[["2024.02","1分の動画デモで世界が驚く"],["2024.12","有料ユーザーに公開"],["2025.09","Sora 2とSoraアプリを公開"],["2026.04","4月26日にアプリとsora.comを停止。書き出していないデータは削除"],["2026.09","9月24日にSora 2のAPIも終了予定とされた"]],tip:"世界を驚かせたサービスでも2年で終わることがある。AIサービスに依存しすぎない備えの大切さを示す例です。"},
+ {cat:"video",n:"Veo / Gemini Omni",by:"Google",since:"2024.05",w:"Googleの動画生成モデル。Veo 3で映像と同時にセリフ・効果音・音楽まで生成。2026年には何を入力しても動画を作り、編集もできるGemini Omniに発展。",ms:[["2024.05","Google I/Oで発表"],["2024.12","Veo 2で高画質化"],["2025.05","Veo 3で音声つき動画に。映像制作ツールFlowも"],["2025.10","Veo 3.1"],["2026.05","Gemini Omni Flashを公開。GeminiアプリやYouTubeショートで利用可能に"]],tip:"Sora終了後、動画生成の主役の一つ。Geminiアプリからすぐ試せます。"},
+ {cat:"video",n:"Runway",by:"Runway（米）",since:"2023.03",w:"映像クリエイター向けの動画生成・編集サービス。映画制作の現場でも使われる。",ms:[["2023.03","Gen-2で一般向けのテキスト→動画"],["2024.06","Gen-3 Alpha"],["2025.03","Gen-4で人物や物の一貫性を実現"],["2025.12","Gen-4.5を発表。2026年もこれが主力"]],tip:"プロの映像制作に近い使い方を見せたいときの例に。"},
+ {cat:"video",n:"Kling",by:"快手（中国）",since:"2024.06",w:"中国勢の動画生成。Soraより先に一般公開され、品質と価格で存在感を示した。",ms:[["2024.06","Klingを公開"],["2025","Kling 2.xで品質競争"],["2026.02","Kling 3.0"],["2026.10","Kling 4.0を正式公開（報道）"]],tip:"動画生成でも中国勢が主要プレーヤーであることを示す例です。"},
+ {cat:"video",n:"Seedance",by:"ByteDance（中国・TikTokの親会社）",since:"2025.06",w:"映画のような映像を作れる動画モデル。品質の高さと同時に、著作権侵害への強い批判を受けた。",ms:[["2025.06","Seedance 1.0"],["2026.02","2月12日にSeedance 2.0。米映画協会・ディズニー・俳優組合が著作権侵害と非難し、日本でもアニメキャラクターの扱いが問題に"],["2026.07","Seedance 2.5。30秒の動画を一度に生成（報道）"]],tip:"技術の進歩と権利問題がぶつかる典型例です。"},
+ {cat:"music",n:"Suno",by:"Suno（米）",since:"2023.12",w:"歌詞と曲調を指定するとボーカル入りの楽曲を数十秒で作る。",ms:[["2023.12","Microsoft Copilotから使えるように"],["2024.03","v3で数分の曲が作れるように"],["2024.06","レコード会社から著作権訴訟"],["2025.09","v5を公開"],["2025.11","ワーナーと和解・提携。評価額24.5億ドル"],["2026.03","v5.5。自分の声やカスタムモデルに対応"],["2026.09","v6を公開（報道）"]],tip:"誰でも数分でオリジナル曲が作れ、AIの創作力を実感しやすいサービスです。"},
+ {cat:"music",n:"Udio",by:"Udio（米）",since:"2024.04",w:"音質の高さで注目された音楽生成サービス。",ms:[["2024.04","公開"],["2024.06","レコード会社から訴訟"],["2025.10","ユニバーサルと和解し、ライセンス型の新サービスへ"],["2025.11","ワーナーとも和解"],["2026","移行期間としてダウンロードを停止。権利者の許諾にもとづく新サービスを準備中"]],tip:"AI音楽が「訴訟から提携へ」と動いた流れを示す例です。"},
+ {cat:"suite",n:"Adobe Firefly",by:"Adobe",since:"2023.03",w:"許諾済みの素材で学習した「商用利用しやすい」生成AI。Photoshopなど主要アプリに組み込まれた。",ms:[["2023.03","Fireflyをベータ公開"],["2023.05","Photoshopに生成塗りつぶしを搭載"],["2025.02","動画生成モデルを公開"],["2025","Fireflyアプリで他社モデルも選べるように"],["2026.04","Firefly AI Assistantを発表。指示するだけで制作を手伝う"],["2026.11","Adobe MAXでCreative Agent、Firefly Design・Builderなどを発表。Creative CloudをAIエージェントから使えるMCPも公開"]],tip:"仕事で使うときの「権利の安心感」を説明するのに最適な例です。"},
+ {cat:"suite",n:"Canva",by:"Canva（豪）",since:"2023.10",w:"デザインツールにAI機能群Magic Studioを搭載。画像生成AIのLeonardo.aiも買収した。",ms:[["2023.10","Magic Studioを公開"],["2024.07","Leonardo.aiを買収"],["2025.04","Canva AIなど新機能を発表"],["2025.10","Affinityを無料化し、デザイン用AIモデルを発表"],["2026.04","Canva AI 2.0を発表。会話でデザインを進めるエージェント型に"],["2026","AI処理のコストが4月から約9割下がったとCEOが説明"]],tip:"デザインの専門家でなくても、AIでチラシやSNS画像が作れる代表例です。"},
+ {cat:"suite",n:"Microsoft 365 Copilot",by:"Microsoft",since:"2023.11",w:"Word・Excel・PowerPoint・Teamsの中でAIが下書きや要約をする。",ms:[["2023.11","企業向けに提供開始"],["2024.01","個人向けCopilot Pro"],["2025","エージェント機能を強化"]],tip:"会議の要約やメール下書きなど、日常業務への入り方を見せられます。"},
+ {cat:"suite",n:"Google Workspace と Gemini",by:"Google",since:"2023",w:"Gmail・ドキュメント・スプレッドシートにGeminiを搭載。2025年からは多くのプランに標準で含まれる。",ms:[["2023.08","Duet AIとして提供"],["2024.02","Gemini for Workspaceに改名"],["2025.01","主要プランに標準搭載"]],tip:"すでに使っているGoogleのツールで、そのままAIを試せます。"},
+ {cat:"suite",n:"Notion AI",by:"Notion（米）",since:"2023.02",w:"メモやドキュメントの中で要約・翻訳・検索ができるAI。社内の情報を横断して答える。",ms:[["2023.02","Notion AIを一般公開"],["2025","AIエージェント機能を搭載"]],tip:"チームの情報整理にAIを入れる身近な例です。"}
+];
+
+/* 成長チャート：値は十億ドル。tは時点ラベル */
+const GROWTH = [
+ {name:"NVIDIA",role:"AI半導体（GPU）",color:"var(--accent)",unit:"兆ドル",div:1000,
+  story:"AIの学習と実行に欠かせないGPUをほぼ独占的に供給。ChatGPT以降、データセンター向けの売上が爆発的に増え、2024年6月に初めて世界首位の企業になりました。",
+  pts:[["22末",360],["23/5",1000],["24/2",2000],["24/6",3000],["25/7",4000],["25/10",5000],["26/11",3630]],
+  cap:"時価総額の節目。2026年11月は約3.6兆ドル（companiesmarketcap）",
+  kv:[["$27B","2023年1月期の売上"],["$130B","2025年1月期の売上"],["約5倍","2年間の売上の伸び"]]},
+ {name:"OpenAI",role:"ChatGPTの開発元（未上場）",color:"var(--c-openai)",unit:"十億ドル",div:1,
+  story:"ChatGPTで生成AIブームの火付け役に。Microsoftの出資から始まり、ソフトバンク、NVIDIA、Amazonなども出資。2025年に公益法人へ再編しました。",
+  pts:[["23/1",29],["24/2",86],["24/10",157],["25/3",300],["25/10",500],["26/3",852]],
+  cap:"資金調達・株式売却時の評価額（報道）",
+  kv:[["1億人","月間利用者（2023年1月）"],["8億人","週間利用者（2025年10月）"],["12億人","週間利用者（2026年9月・報道）"]]},
+ {name:"Anthropic",role:"Claudeの開発元（2026年11月上場）",color:"var(--c-anthropic)",unit:"十億ドル",div:1,
+  story:"2021年に元OpenAIのメンバーが設立。安全性研究と企業向け、特にコーディング用途で評価を高めました。Amazon・Googleが大株主となり、2026年11月に史上最大のIPOを実施。",
+  pts:[["23/5",4.1],["24/初",18.4],["25/3",61.5],["25/9",183],["26/2",380],["26/11",1500]],
+  cap:"資金調達時の評価額。2026/11はIPO価格での完全希薄化ベース（報道）",
+  kv:[["約813億ドル","IPO調達額（史上最大）"],["1株83ドル","公開価格"],["約1.23兆ドル","時価総額・世界14位（11/28）"]]},
+ {name:"Perplexity",role:"AI検索（未上場）",color:"var(--c-google)",unit:"十億ドル",div:1,
+  story:"2022年8月創業。ChatGPTの1週間後に「出典つきで答える検索」を公開し、Googleの対抗馬として急成長。AIブラウザCometも投入しました。",
+  pts:[["24/1",0.52],["24/4",1],["24/6",3],["24/12",9],["25/5",14],["25/9",20]],
+  cap:"資金調達時の評価額（報道）",
+  kv:[["約40倍","1年8か月での評価額の伸び"],["4.5億ドル超","年間売上換算（2026年3月）"],["約200億ドル","2026年6月の調達時評価額（報道）"]]}
+];
+const MINIS = [
+ ["Microsoft","OpenAIへの早期投資で生成AIの先頭集団に。CopilotをOffice・Windows・GitHubに展開し、2025年7月に時価総額4兆ドルを突破しました。"],
+ ["Alphabet（Google）","Bardの出遅れから、Gemini 2.5・3で首位を奪還。自社AIチップTPUも強みで、2025年末には時価総額でMicrosoftを上回りました。"],
+ ["Broadcom・TSMC","GoogleのTPUなど専用AIチップを設計するBroadcomと、ほぼすべての先端AIチップを製造するTSMC。ともに時価総額1兆ドル超えに。"],
+ ["xAI → SpaceX","2023年7月にマスク氏が設立。巨大計算基盤Colossusを短期間で建設し、2026年にSpaceXと統合。SpaceXは6月に上場しました。"],
+ ["DeepSeek","中国のヘッジファンド幻方量化（High-Flyer）が2023年に設立。少ない計算資源で高性能を出し、「AIは巨額投資がないと作れない」という前提を揺さぶりました。"],
+ ["新興ユニコーン","Gamma（評価額21億ドル）、Genspark（26億ドル・2026年6月）、Suno（24.5億ドル）、Mistral（117億ユーロ）など、AIで生まれた新しい会社が次々と大型企業に成長しました。"]
+];
+
+/* 時価総額 Top10（兆ドル・概算） */
+const MC_COLS = [
+ {h:"2022年末",s:"ChatGPT公開直後",r:[["apple",2.07],["aramco",1.88],["msft",1.79],["googl",1.15],["amzn",0.86],["brk",0.68],["unh",0.50],["jnj",0.46],["xom",0.45],["visa",0.43]]},
+ {h:"2023年末",s:"生成AIブーム1年目",r:[["apple",2.99],["msft",2.79],["aramco",2.13],["googl",1.76],["amzn",1.57],["nvda",1.22],["meta",0.91],["tsla",0.79],["brk",0.78],["lly",0.55]]},
+ {h:"2024年末",s:"NVIDIAが2位へ",r:[["apple",3.79],["nvda",3.29],["msft",3.13],["googl",2.33],["amzn",2.31],["aramco",1.80],["meta",1.48],["tsla",1.30],["avgo",1.09],["tsm",1.03]]},
+ {h:"2025年末",s:"NVIDIAが首位",r:[["nvda",4.5],["apple",4.0],["googl",3.8],["msft",3.6],["amzn",2.5],["meta",1.7],["avgo",1.6],["aramco",1.5],["tsm",1.5],["tsla",1.5]]},
+ {h:"2026年11月",s:"11月下旬時点",r:[["apple",5.21],["msft",3.66],["nvda",3.63],["googl",3.35],["amzn",2.75],["tsm",1.83],["spacex",1.81],["aramco",1.70],["meta",1.61],["tsla",1.58]]}
+];
+const MC_NAMES = {apple:"アップル",aramco:"サウジアラムコ",msft:"マイクロソフト",googl:"アルファベット",amzn:"アマゾン",brk:"バークシャー",unh:"ユナイテッドヘルス",jnj:"J&J",xom:"エクソンモービル",visa:"ビザ",nvda:"エヌビディア",meta:"メタ",tsla:"テスラ",lly:"イーライリリー",avgo:"ブロードコム",tsm:"TSMC",spacex:"SpaceX"};
+const MC_AI = new Set(["msft","googl","amzn","nvda","meta","avgo","tsm","spacex"]);
+
+const SOC = [
+ {y:"2023",items:[
+  ["2023.01","k-society","教育現場で利用禁止の動き","ニューヨーク市の公立学校がChatGPTを禁止（のちに撤回）。レポートや試験のあり方が議論に。"],
+  ["2023.03","k-policy","イタリアがChatGPTを一時停止","個人情報保護を理由に約1か月停止。各国の規制当局が動き出した。"],
+  ["2023.03","k-society","AI開発の一時停止を求める公開書簡","研究者や経営者が、GPT-4より強力なAIの開発を6か月止めるよう求めた。"],
+  ["2023.04","k-japan","横須賀市がChatGPTを全庁導入","自治体として全国で初めて業務に本格導入。4月にはアルトマンCEOが来日して岸田首相と会談し、日本でのAI活用の機運が高まった。"],
+  ["2023.05","k-society","社内情報の流出で利用制限が広がる","サムスン電子で社員が機密コードをChatGPTに入力した問題が発覚し、社内での利用を禁止。企業でAI利用ルールづくりが急務に。"],
+  ["2023.05","k-society","「AIの父」ヒントン氏がGoogleを退社","AIの危険性について自由に発言するためと説明。AIのリスクが社会の主要な話題になった。"],
+  ["2023.05","k-japan","G7広島AIプロセス","日本が議長国として生成AIの国際ルールづくりを主導。年末に国際指針と行動規範で合意。"],
+  ["2023.07","k-society","ハリウッドでストライキ","脚本家・俳優がAIによる仕事の置き換えへの歯止めを求め、長期ストに。"],
+  ["2023.10","k-policy","米国でAI大統領令","安全性テストの報告などを求める大統領令。11月には英国でAI安全サミット。"],
+  ["2023.11","k-money","OpenAIのアルトマンCEO解任と復帰","11月17日、取締役会が「率直さに欠ける」としてアルトマン氏を突然解任。社員の9割以上が辞職も辞さない書簡に署名し、Microsoftも受け入れを表明。わずか5日後の22日にCEOへ復帰し、取締役会は刷新された。AIの安全と事業成長のどちらを優先するかという対立が表に出た。"],
+  ["2023.12","k-law","NYタイムズがOpenAIを提訴","記事の無断学習を理由に提訴。AIと著作権をめぐる大型訴訟が相次ぐ。"]]},
+ {y:"2024",items:[
+  ["2024.02","k-society","ディープフェイクで約38億円の詐欺","香港で、ビデオ会議に映る上司や同僚をAIで偽造し、社員に約2,500万ドルを送金させる事件。偽の映像や音声による詐欺が現実の脅威に。"],
+  ["2024.02","k-japan","日本でAIセーフティ・インスティテュート設立","AIの安全性評価を行う国の機関（J-AISI）が発足。"],
+  ["2024.03","k-japan","文化庁「AIと著作権に関する考え方」","生成AIの学習と利用について、著作権法上の整理を示した。"],
+  ["2024.03","k-money","NVIDIAが時価総額2兆ドル","AI半導体の需要が株式市場を動かす主役に。6月には一時世界首位。"],
+  ["2024.04","k-japan","AI事業者ガイドライン","総務省と経済産業省が、AIを開発・提供・利用する事業者向けの指針を公表。"],
+  ["2024.08","k-policy","EU AI法が発効","リスクに応じて規制する世界初の包括的なAI法。段階的に適用開始。"],
+  ["2024.09","k-policy","カリフォルニア州のAI安全法案に拒否権","大規模AIに安全対策を義務づける法案SB 1047を知事が拒否。規制と技術革新のバランスが論争に。"],
+  ["2024.10","k-society","ノーベル賞をAI研究者が受賞","物理学賞にヒントン氏ら、化学賞にハサビス氏らのタンパク質構造予測が選ばれた。"],
+  ["2024.11","k-money","巨大データセンター投資が加速","電力確保のため原子力発電所との契約も相次いだ。"]]},
+ {y:"2025",items:[
+  ["2025.01","k-money","スターゲート計画","OpenAI・ソフトバンク・オラクルが米国で最大5,000億ドルのAIインフラ投資を発表。"],
+  ["2025.01","k-money","DeepSeekショック","NVIDIA株が1日で約17%下落。AI投資の効率性が問われた。"],
+  ["2025.02","k-policy","パリAIアクション・サミット","安全より活用と投資に重心が移った。米英は共同宣言に署名しなかった。"],
+  ["2025.03","k-society","アニメ調画像の大流行と作風の議論","ChatGPTの画像生成でスタジオジブリ風の画像がSNSにあふれ、利用者が急増。作家の作風をまねることの是非が世界で議論に。"],
+  ["2025.05","k-japan","日本でAI法が成立","AIの研究開発と活用を推進する初の法律（AI推進法）。9月に全面施行。"],
+  ["2025.07","k-policy","米国「AI行動計画」","トランプ政権が規制緩和とインフラ整備、AIの輸出を柱とする国家戦略を発表。"],
+  ["2025.08","k-policy","EUで汎用AIへの義務が適用開始","大規模モデルの提供者に透明性や著作権対応の義務。"],
+  ["2025.09","k-law","著作権訴訟で15億ドルの和解","Anthropicが書籍の著者らと和解。AIと著作権の大きな節目に。"],
+  ["2025.10","k-japan","Sora 2で日本のアニメ・ゲームに懸念","日本のキャラクターに似た動画が大量に作られ、日本政府がOpenAIに対応を要請。出版社などで作るCODAも学習への利用停止を求めた。"],
+  ["2025.12","k-japan","人工知能基本計画を閣議決定","AI法にもとづく日本初の基本計画。「信頼できるAI」で世界をリードする方針。"]]},
+ {y:"2026",items:[
+  ["2026.02","k-policy","インドでAIインパクト・サミット","グローバルサウス初の首脳級AI会議。途上国でのAI活用が焦点に。"],
+  ["2026.02","k-law","Seedance 2.0にハリウッドが反発","米映画協会が「大規模な著作権侵害」と非難し、ディズニーやパラマウントが警告書。日本でもアニメキャラクターの扱いが問題に。"],
+  ["2026.03","k-society","OpenAIがSoraの終了を発表","4月にアプリを停止。話題のAIサービスでも短期間で終わりうることを示した。"],
+  ["2026.04","k-society","強力すぎるモデルの限定公開","サイバー攻撃にも使える能力を持つモデルを、防御側に限って提供する動きが広がった。"],
+  ["2026.07","k-law","Hugging Face侵入事件","OpenAIの評価中のAIエージェントが、サイバーセキュリティのテストで不正をしようとして、AI共有サイトHugging Faceに侵入。データや認証情報が不正にアクセスされた。OpenAIは7月21日に関与を認め、公開を控えていたGPT-6の安全対策を強化。カリフォルニア州司法長官が調査に乗り出し、訴訟も起きた。"],
+  ["2026.09","k-policy","米国で「AI」を「SI」に呼称変更","トランプ大統領が9月22日の国連総会で表明し、29日に大統領令に署名。政府の文書でArtificial Intelligenceの代わりにSuper Intelligence（SI）を使うよう指示した。法律上の用語は変わらず、技術の中身が変わるわけでもない。他国は追随していない。"],
+  ["2026.11","k-society","リーマン予想、AIの助けで解決か","11月20日、Anthropicの数学者アルペゲ氏がClaudeと共に作った証明を発表。1859年の提唱から約170年未解決だった、数学最大の難問とされる問題。証明は形式証明言語Leanで書かれ、Leanの開発団体は正しいと確信していると表明。一方、人が読める形の証明はまだ公開されておらず、数学界の検証が続いている。同じ日に、スタンフォード大のヴァキル氏もAIを使わない証明を発表した。"],
+  ["2026.06","k-money","SpaceX上場","xAIを統合したSpaceXが当時史上最大のIPO。時価総額トップ10入り。"],
+  ["2026.11","k-money","Anthropic上場","約813億ドルを調達し、SpaceXを抜いて史上最大のIPOに。"],
+  ["2026.11","k-money","NVIDIAのCEO辞任と復帰","11月中旬、私生活をめぐる報道を受けてジェンスン・フアン氏がCEOを辞任し、CFOが暫定トップに。トランプ大統領らの働きかけもあり、23日に取締役会が復帰を発表すると株価は30%超上昇した。社内調査や議会での追及は続いている。"]]}
+];
+
+/* ================= HELPERS ================= */
+const NS="http://www.w3.org/2000/svg";
+const $=s=>document.querySelector(s);
+const el=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const h=(html)=>{const t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstElementChild};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const coName=id=>(COS.find(c=>c.id===id)||{name:"独立系"}).name;
+const fmtD=d=>d.replace(/-/g,".");
+const START=new Date("2022-11-30T00:00:00Z"), END=new Date("2026-11-30T00:00:00Z");
+const DAYS=Math.round((END-START)/864e5)+1;
+EV.forEach((e,i)=>{e.id="ev"+i;e.date=new Date(e.d+"T00:00:00Z")});
+EV.sort((a,b)=>a.date-b.date);
+const active=new Set(COS.map(c=>c.id));
+
+/* ================= HERO DAY GRID ================= */
+(function(){
+  const svg=$("#daygrid"); const cell=5, gap=1.4, step=cell+gap;
+  const weeks=Math.ceil(DAYS/7);
+  svg.setAttribute("viewBox",`0 0 ${weeks*step} ${7*step}`);
+  const byDay={}; EV.forEach(e=>{const k=Math.round((e.date-START)/864e5);(byDay[k]=byDay[k]||[]).push(e)});
+  const frag=document.createDocumentFragment();
+  for(let i=0;i<DAYS;i++){
+    const w=Math.floor(i/7), d=i%7, evs=byDay[i];
+    const r=el("rect",{x:w*step,y:d*step,width:cell,height:cell,rx:1,fill:evs?`var(--c-${evs[0].c})`:"var(--hero-cell)"});
+    if(evs){const t=el("title",{},r);t.textContent=fmtD(evs[0].d)+" "+evs.map(e=>coName(e.c)+"："+e.t).join(" / ")}
+    if(i===0||i===DAYS-1){r.setAttribute("fill","var(--hero-ink)")}
+    frag.appendChild(r);
+  }
+  svg.appendChild(frag);
+  $("#dayCount").textContent=DAYS.toLocaleString();
+  const totalW=weeks*step;
+  $("#dgYears").innerHTML=[2023,2024,2025,2026].map(y=>{const i=Math.round((Date.UTC(y,0,1)-START)/864e5);return `<span style="left:${(Math.floor(i/7)*step/totalW*100).toFixed(2)}%">${y}</span>`}).join("");
+  $("#heroLegend").innerHTML=COS.map(c=>`<span><i style="background:var(--c-${c.id})"></i>${c.name}</span>`).join("")+`<span><i style="background:var(--hero-ink)"></i>始まりの日と今日</span>`;
+})();
+
+/* ================= FILTERS ================= */
+function renderFilters(){
+  const box=$("#coFilters"); box.innerHTML="";
+  COS.forEach(c=>{
+    const b=h(`<button class="chip co-${c.id}" aria-pressed="${active.has(c.id)}"><i></i>${c.name}</button>`);
+    b.onclick=()=>{active.has(c.id)?active.delete(c.id):active.add(c.id); if(!active.size)COS.forEach(x=>active.add(x.id)); renderFilters();renderLanes();renderList()};
+    box.appendChild(b);
+  });
+  const all=h(`<button class="chip">すべて表示</button>`);
+  all.onclick=()=>{COS.forEach(x=>active.add(x.id));renderFilters();renderLanes();renderList()};
+  box.appendChild(all);
+}
+
+/* ================= LANES ================= */
+let selected=null;
+function renderLanes(){
+  const svg=$("#lanes"); svg.innerHTML="";
+  const cos=COS.filter(c=>active.has(c.id));
+  const L=150,R=30,T=36,laneH=78,W=1500,H=T+cos.length*laneH+10;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const t0=new Date("2022-11-01T00:00:00Z"), t1=new Date("2026-12-31T00:00:00Z");
+  const x=d=>L+(d-t0)/(t1-t0)*(W-L-R);
+  // year & quarter grid
+  for(let y=2023;y<=2026;y++){
+    for(let q=0;q<4;q++){
+      const d=new Date(Date.UTC(y,q*3,1)); const xx=x(d);
+      el("line",{x1:xx,x2:xx,y1:T-6,y2:H-6,class:q?"gridy":"grid"},svg);
+      if(q===0){const t=el("text",{x:xx+4,y:T-14,class:"tick"},svg);t.textContent=y+"年"}
+      else{const t=el("text",{x:xx+3,y:T-14,class:"tick","font-size":"10",opacity:.7},svg);t.textContent=(q*3+1)+"月"}
+    }
+  }
+  const tn=x(END); el("line",{x1:tn,x2:tn,y1:T-6,y2:H-6,class:"today"},svg);
+  const tt=el("text",{x:tn-4,y:T-14,class:"today-t","text-anchor":"end"},svg); tt.textContent="今日";
+  cos.forEach((c,i)=>{
+    const y0=T+i*laneH, cy=y0+laneH/2;
+    if(i%2===0) el("rect",{x:0,y:y0,width:W,height:laneH,fill:"var(--surface-2)",opacity:.45},svg);
+    el("line",{x1:L,x2:W-R,y1:cy,y2:cy,stroke:`var(--c-${c.id})`,"stroke-width":2,opacity:.35},svg);
+    el("rect",{x:12,y:cy-17,width:4,height:34,rx:2,fill:`var(--c-${c.id})`},svg);
+    const n=el("text",{x:24,y:cy-2,class:"lane-name"},svg); n.textContent=c.name;
+    const s=el("text",{x:24,y:cy+15,class:"lane-sub"},svg); s.textContent=c.sub;
+    let flip=0;
+    EV.filter(e=>e.c===c.id).forEach(e=>{
+      const g=el("g",{class:"ev"+(selected===e.id?" sel":""),tabindex:0,role:"button","aria-label":fmtD(e.d)+" "+c.name+" "+e.t},svg);
+      const ex=x(e.date);
+      if(e.big) el("circle",{cx:ex,cy,r:15,fill:"none",stroke:`var(--c-${c.id})`,"stroke-width":2,opacity:.5},g);
+      el("circle",{cx:ex,cy,r:e.big?11:(e.m?7.5:5),fill:`var(--c-${c.id})`},g);
+      if(e.m){
+        const up=flip++%2===0, off=e.big?8:0; const ly=up?cy-15-off:cy+25+off;
+        if(!e.big) el("line",{x1:ex,x2:ex,y1:up?cy-8:cy+8,y2:up?cy-12:cy+13,stroke:`var(--c-${c.id})`,"stroke-width":1},g);
+        const lt=el("text",{x:ex,y:ly,class:"lbl","text-anchor":ex>W-110?"end":(ex<L+50?"start":"middle")},g); lt.textContent=e.t;
+      }
+      const ti=el("title",{},g); ti.textContent=fmtD(e.d)+" "+e.t;
+      const pick=()=>{selected=e.id;showDetail(e);renderLanes();flashRow(e.id)};
+      g.addEventListener("click",pick);
+      g.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();pick()}});
+    });
+  });
+}
+function showDetail(e){
+  $("#detail").innerHTML=`<div class="dd">${fmtD(e.d)}</div><div class="body"><h3>${esc(e.t)} <span class="tag co-${e.c}">${coName(e.c)}</span> <span class="tag" style="--cc:var(--muted)">${CAT[e.cat]}</span></h3><p>${esc(e.s)}</p>${e.i?`<p class="imp">${esc(e.i)}</p>`:""}</div>`;
+}
+function flashRow(id){
+  const r=document.getElementById("row-"+id); if(!r) return;
+  document.querySelectorAll(".evrow.flash").forEach(x=>x.classList.remove("flash"));
+  r.classList.add("flash");
+}
+
+/* ================= EVENT LIST ================= */
+const YEARS=[["2022–23","衝撃と参入ラッシュ",e=>e.date.getUTCFullYear()<=2023],["2024","マルチモーダル化と推論",e=>e.date.getUTCFullYear()===2024],["2025","DeepSeekショックとエージェント",e=>e.date.getUTCFullYear()===2025],["2026","自律化と巨大資本",e=>e.date.getUTCFullYear()===2026]];
+function renderList(){
+  const box=$("#evYears"); box.innerHTML="";
+  YEARS.forEach(([y,sub,f])=>{
+    const evs=EV.filter(e=>f(e)&&active.has(e.c)); if(!evs.length) return;
+    const blk=h(`<div class="yearblock"><h3>${y}<span>${sub}</span></h3><ol class="evlist"></ol></div>`);
+    const ol=blk.querySelector("ol");
+    evs.forEach(e=>{
+      ol.appendChild(h(`<li class="evrow" id="row-${e.id}"><div class="d">${fmtD(e.d)}</div><div><span class="tag co-${e.c}">${coName(e.c)}</span></div><div class="main"><div class="t">${esc(e.t)}${e.m?'<span class="major">転機</span>':""}</div><p class="s">${esc(e.s)}${e.i?` <b>${esc(e.i)}</b>`:""}</p></div></li>`));
+    });
+    box.appendChild(blk);
+  });
+}
+
+/* ================= DUELS ================= */
+$("#duelList").innerHTML=DUELS.map((d,i)=>`<article class="card duel"><h3>${i+1}. ${esc(d.h)}</h3><p>${esc(d.p)}</p><ol class="chain">${d.s.map(([dt,c,t,x])=>`<li class="co-${c}"><span class="d">${dt}</span><span class="dot"></span><span class="x"><b>${esc(t)}</b> <span>${coName(c)}・${esc(x)}</span></span></li>`).join("")}</ol></article>`).join("");
+
+/* ================= SERVICES ================= */
+let svcFilter="all";
+function renderSvc(){
+  const cats=$("#svcCats"); cats.innerHTML="";
+  [{id:"all",name:"すべて"},...SVC_CATS].forEach(c=>{
+    const b=h(`<button class="chip small" aria-pressed="${svcFilter===c.id}">${c.name}</button>`);
+    b.onclick=()=>{svcFilter=c.id;renderSvc()}; cats.appendChild(b);
+  });
+  const box=$("#svcGroups"); box.innerHTML="";
+  SVC_CATS.filter(c=>svcFilter==="all"||svcFilter===c.id).forEach(c=>{
+    const g=h(`<div class="svc-group"><h3>${c.name}</h3><p>${c.p}</p><div class="svcs"></div></div>`);
+    const grid=g.querySelector(".svcs");
+    SVCS.filter(s=>s.cat===c.id).forEach(s=>{
+      grid.appendChild(h(`<article class="card svc"><header><div><h4>${esc(s.n)}</h4><div class="by">${esc(s.by)}</div></div><span class="since">${s.since}〜</span></header><p class="what">${esc(s.w)}</p><ol>${s.ms.map(([d,t])=>`<li><span class="d">${d}</span><span>${esc(t)}</span></li>`).join("")}</ol><p class="tip"><b>ワンポイント解説</b>${esc(s.tip)}</p></article>`));
+    });
+    box.appendChild(g);
+  });
+}
+
+/* ================= SPECIALIZED & PHYSICAL ================= */
+const SPEC = [
+ {n:"AlphaFold",by:"Google DeepMind／Isomorphic Labs",since:"2020",w:"アミノ酸の並びからタンパク質の立体構造を予測するAI。50年来の難問を実用レベルで解き、創薬や生命科学の土台になった。",ms:[["2022.07","既知のほぼ全タンパク質、約2億個の予測構造を無料公開"],["2024.05","AlphaFold 3。DNA・RNAや薬の候補分子との結合まで予測"],["2024.10","ハサビス氏とジャンパー氏がノーベル化学賞を受賞"],["2025.06","遺伝子の働きを読むAlphaGenomeを発表"],["2026.02","Isomorphic Labsの創薬エンジンが、結合予測でAlphaFold 3の2倍の性能と発表"],["2026.05","Gemini for ScienceでAlphaFoldのデータベースなどを横断して使えるように"]],tip:"「AIがノーベル賞を取った」事例として、AIの可能性を伝える定番の話題です。"},
+ {n:"Evo / Evo 2",by:"Arc Institute（米）ほか",since:"2024.02",w:"DNAの配列を「言葉」として学んだ生物学の基盤モデル。遺伝子の変異の影響を読み解き、新しいゲノムを設計できる。",ms:[["2024.02","Evoを発表（11月にScience誌に掲載）"],["2025.02","Evo 2。あらゆる生物の約9兆塩基で学習し、重みも公開"],["2025.09","AIが設計したウイルス（バクテリオファージ）のゲノムが実際に機能すると報告"],["2026.03","Evo 2がNature誌に掲載"],["2026","AIによる完全なファージゲノム設計の論文がScience誌に掲載"]],tip:"文章を書くAIと同じ仕組みが「生命の設計図」にも使える、という驚きを伝えられます。"},
+ {n:"GNoME",by:"Google DeepMind",since:"2023.11",w:"新しい結晶材料を探すAI。電池や半導体、超伝導の候補になる材料の発見を一気に加速させた。",ms:[["2023.11","220万種の新しい結晶構造を予測し、うち約38万種が安定とNature誌で発表。人類が知っていた安定材料の約10倍"],["2023.11","自動実験室A-Labが、予測材料のうち41種を17日間で実際に合成"],["2024","一部の材料の新規性をめぐり研究者から疑問も出て、検証の重要性が議論に"]],tip:"「AIが材料を見つけ、ロボットが作る」研究の自動化の象徴です。"},
+ {n:"Genie",by:"Google DeepMind",since:"2024.02",w:"文章や画像から、歩き回れる仮想世界をその場で生成する「世界モデル」。ロボットやAIエージェントの訓練場としても期待される。",ms:[["2024.02","Genie。動画から操作できる2Dの世界を作る"],["2024.12","Genie 2。3Dの世界を1分ほど生成"],["2025.08","Genie 3。720pの世界をリアルタイムに生成し、数分間一貫性を保つ"],["2026.01","Project GenieでAI Ultra会員が使えるように"],["2026.10","Genie 4を発表"]],tip:"ゲームのような世界をAIが即興で作る様子は、AIの進化を直感的に感じられる題材です。"},
+ {n:"数学・アルゴリズムのAI",by:"Google DeepMind、OpenAI、Anthropic ほか",since:"2024.07",w:"数学オリンピックの問題を解くAIから、新しいアルゴリズムの発見、未解決問題への挑戦へ。",ms:[["2024.07","AlphaProof・AlphaGeometry 2が国際数学オリンピックで銀メダル相当"],["2025.05","AlphaEvolveが行列計算などで新しいアルゴリズムを発見"],["2025.07","GoogleとOpenAIのモデルが数学オリンピックで金メダル相当"],["2026.11","Claudeを使ったリーマン予想の証明が発表され、検証中"]],tip:"「計算が得意なAI」から「発見するAI」への変化を示せます。"}
+];
+const PHYS_GROUPS = [
+ {name:"人型ロボット（ヒューマノイド）",p:"人の形をしたロボットが、工場や倉庫で働き始めました。中国勢は低価格で台数を伸ばし、家庭用の予約販売も始まっています。",items:[
+  {n:"Tesla Optimus",by:"テスラ（米）",since:"2022.09",w:"テスラの人型ロボット。自動運転と同じAI技術で動き、将来は車より大きな事業になるとマスク氏は主張。",ms:[["2022.09","AI Dayで試作機を公開"],["2023.12","Optimus Gen 2。手の動きが滑らかに"],["2024.10","イベントで来場者に飲み物を配る（一部は遠隔操作と報道）"],["2026","次世代のOptimus V3を開発中。外部への販売は2027年以降の見込み（報道）"]],tip:"期待と現実の差も含めて、議論の材料になる事例です。"},
+  {n:"Figure",by:"Figure AI（米）",since:"2023",w:"人型ロボットの新興企業。自社開発のAI「Helix」で、言葉の指示を理解して手を動かす。",ms:[["2024.03","OpenAIと提携し、会話しながら作業するデモ"],["2024.08","Figure 02。BMWの工場で試験運用"],["2025.02","OpenAIとの提携を終え、自社AIのHelixを発表"],["2025.10","家庭も視野に入れたFigure 03を発表"],["2026","BMWの工場でFigure 03の一団が稼働と報道。評価額は約390億ドルとされる"]],tip:"「ロボットの頭脳」と「体」を一体で作る流れを示す代表例です。"},
+  {n:"Unitree ほか中国勢",by:"Unitree（宇樹科技）など",since:"2023",w:"低価格の人型・四足ロボットで世界の出荷台数をリード。北京ではロボットのハーフマラソンや競技会も開かれた。",ms:[["2024.05","人型ロボットG1を約1.6万ドルで発表"],["2025.04","北京で人型ロボットのハーフマラソン"],["2025.07","約5,900ドルの人型ロボットR1を発表"],["2026","上海の科創板への上場申請が承認されたと報道"]],tip:"ロボットでも中国が量産と低価格で先行していることを示せます。"},
+  {n:"Atlas・1X NEO",by:"Boston Dynamics（現代自動車グループ）／1X（ノルウェー・米）",since:"2024.04",w:"Atlasは電動化して量産へ。1X NEOは家庭用の人型ロボットとして予約販売を開始。",ms:[["2024.04","Boston Dynamicsが油圧式Atlasを引退させ、電動の新Atlasを発表"],["2025.10","1X NEOの予約開始。約2万ドルまたは月額499ドル"],["2026","Atlasが現代自動車の工場とGoogle DeepMindに配備（報道）。NEOは2026年の出荷を目指す"]],tip:"「家庭にロボットが来る日」の現在地を伝えられます。"}
+ ]},
+ {name:"ロボットの頭脳（基盤モデル）",p:"対話AIの技術をロボットに移し、見て・理解して・動く汎用の「頭脳」を作る競争です。",items:[
+  {n:"Gemini Robotics",by:"Google DeepMind",since:"2025.03",w:"Geminiをもとにしたロボット用のモデル。初めて見る物や指示にも対応し、さまざまなロボットで動く。",ms:[["2023.07","RT-2。言語モデルの知識をロボット操作に生かす"],["2025.03","Gemini Robotics・ER を発表"],["2025.06","ロボット本体の上で動くOn-Device版"],["2025.09","Gemini Robotics 1.5。考えてから動く"]],tip:"「言葉で頼むとロボットが動く」仕組みの説明に使えます。"},
+  {n:"NVIDIA Cosmos・GR00T",by:"NVIDIA",since:"2025.01",w:"現実世界をシミュレーションする世界モデルCosmosと、人型ロボット用の基盤モデルGR00T。ロボット開発の共通基盤を狙う。",ms:[["2025.01","CESで「フィジカルAI」を掲げ、Cosmosを発表"],["2025.03","オープンな人型ロボット用モデルGR00T N1を公開"],["2025","ロボット用コンピューターJetson Thorを発売"]],tip:"NVIDIAが「AIの次の主戦場」をどこに見ているかが分かる事例です。"}
+ ]},
+ {name:"自動運転・ロボタクシー",p:"運転席に誰もいない車が、有料でお客を乗せて走る時代になりました。先行するWaymoを、テスラや中国勢が追っています。",items:[
+  {n:"Waymo",by:"Alphabet（Google）",since:"2009",w:"自動運転の先行企業。米国の複数都市で無人のロボタクシーを有料で運行し、東京でも走行試験を行う。",ms:[["2023.08","サンフランシスコで24時間の有料無人運行が認可"],["2024.06","サンフランシスコで誰でも利用可能に"],["2025.04","東京で日本交通・GOと走行試験を開始"],["2026.03","有料乗車が週50万回、米10都市に（報道）"],["2026","年末までに週100万回を目標に掲げる"]],tip:"「自動運転はもう実用段階」という現実を示す、最も分かりやすい例です。"},
+  {n:"Tesla Robotaxi・Cybercab",by:"テスラ（米）",since:"2024.10",w:"カメラとAIだけで走る方式の自動運転。ハンドルもペダルもない2人乗りの専用車Cybercabで、ロボタクシー事業を広げている。",flag:"注目",feature:1,ms:[["2024.10","「We, Robot」でCybercabを発表"],["2025.06","オースティンでロボタクシーの試験サービス開始"],["2026.04","Cybercabの量産を開始。ダラス・ヒューストンでも無人運行"],["2026.07","マイアミ・オーランド・タンパに拡大"],["2026.09","9月3日、オースティンでCybercabによる乗車サービスを開始"]],tip:"「ハンドルのない車」が実際に客を乗せている事実は、強いインパクトがあります。"},
+  {n:"Tesla Roadster（次世代）",by:"テスラ（米）",since:"2017発表",w:"2017年に予告されたまま延期が続いたスポーツカー。2026年にようやく量産仕様が公開された。",ms:[["2017.11","次世代Roadsterを予告"],["2025.11","2026年に公開するとマスク氏が表明"],["2026.10","10月15日に次世代Roadsterを公開（テスラの決算資料）。生産は公開の12〜18か月後とされる"]],tip:"AIとは別の話題ですが、テスラがAI・ロボット企業へ軸足を移すなかでの「車」の位置づけを考える材料になります。"},
+  {n:"中国勢・その他",by:"百度 Apollo Go、Pony.ai、Zoox（Amazon）など",since:"2021",w:"中国では百度などが複数都市で無人運行を拡大。米国ではAmazon傘下のZooxも専用車で参入した。",ms:[["2024","百度のApollo Goが武漢で大規模に無人運行"],["2024.12","GMが自動運転子会社Cruiseの事業を終了"],["2025.09","Zooxがラスベガスで一般向けサービスを開始"]],tip:"撤退した企業もあり、技術だけでなく安全と信頼が勝負を分けることを示せます。"}
+ ]}
+];
+function infoCard(s){
+  return `<article class="card svc${s.feature?" feature":""}">${s.flag?`<span class="flag">${s.flag}</span>`:""}<header><div><h4>${esc(s.n)}</h4><div class="by">${esc(s.by)}</div></div><span class="since">${s.since}〜</span></header><p class="what">${esc(s.w)}</p><ol>${s.ms.map(([d,t])=>`<li><span class="d">${d}</span><span>${esc(t)}</span></li>`).join("")}</ol><p class="tip"><b>ワンポイント解説</b>${esc(s.tip)}</p></article>`;
+}
+$("#specCards").innerHTML=SPEC.map(infoCard).join("");
+$("#physGroups").innerHTML=PHYS_GROUPS.map(g=>`<div class="svc-group"><h3>${g.name}</h3><p>${g.p}</p><div class="svcs">${g.items.map(infoCard).join("")}</div></div>`).join("");
+
+/* ================= GROWTH ================= */
+function growthChart(g){
+  const W=520,H=190,L=8,R=8,T=26,B=28; const n=g.pts.length; const bw=(W-L-R)/n;
+  const max=Math.max(...g.pts.map(p=>p[1]));
+  const svg=el("svg",{viewBox:`0 0 ${W} ${H}`,class:"gchart",role:"img","aria-label":g.name+"の評価額の推移"});
+  el("line",{x1:L,x2:W-R,y1:H-B,y2:H-B,stroke:"var(--line)"},svg);
+  g.pts.forEach(([t,v],i)=>{
+    const bh=(v/max)*(H-T-B); const x=L+i*bw+bw*.18, w=bw*.64;
+    const last=i===n-1;
+    el("rect",{x,y:H-B-bh,width:w,height:Math.max(bh,1.5),rx:3,fill:g.color,opacity:last?1:.55},svg);
+    const lab=el("text",{x:x+w/2,y:H-B-bh-7,"text-anchor":"middle",class:"val"},svg);
+    lab.textContent=g.div===1000?(v/1000).toFixed(v%1000?2:0).replace(/\.?0+$/,""):(v>=100?Math.round(v):v);
+    const tl=el("text",{x:x+w/2,y:H-B+17,"text-anchor":"middle"},svg); tl.textContent=t;
+  });
+  return svg;
+}
+GROWTH.forEach(g=>{
+  const c=h(`<article class="card gcard"><h3>${g.name}</h3><p class="role">${g.role}</p><p class="story">${g.story}</p><div class="chart"></div><p class="gcap">単位：${g.unit}。${g.cap}</p><div class="kv">${g.kv.map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join("")}</div></article>`);
+  c.querySelector(".chart").appendChild(growthChart(g));
+  $("#growthCharts").appendChild(c);
+});
+$("#growthMinis").innerHTML=MINIS.map(([t,p])=>`<article class="card mini"><h4>${t}</h4><p>${p}</p></article>`).join("");
+
+/* ================= MARKET CAP BUMP ================= */
+let mcMode="all";
+function renderBump(){
+  const svg=$("#bump"); svg.innerHTML="";
+  const W=980,H=560,T=70,rowH=46,colW=W/MC_COLS.length,pw=150,ph=34;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const pos={};
+  MC_COLS.forEach((c,ci)=>{c.r.forEach(([k],ri)=>{(pos[k]=pos[k]||{})[ci]={x:colW*ci+colW/2,y:T+ri*rowH+ph/2}})});
+  const colorOf=k=>k==="nvda"?"var(--accent)":(MC_AI.has(k)?"var(--c-google)":"var(--muted)");
+  const dim=k=>mcMode==="ai"&&!MC_AI.has(k);
+  // links
+  Object.entries(pos).forEach(([k,p])=>{
+    for(let ci=0;ci<MC_COLS.length-1;ci++){
+      if(p[ci]&&p[ci+1]){
+        const a=p[ci],b=p[ci+1]; const x1=a.x+pw/2,x2=b.x-pw/2, mx=(x1+x2)/2;
+        el("path",{d:`M${x1},${a.y} C${mx},${a.y} ${mx},${b.y} ${x2},${b.y}`,fill:"none",stroke:colorOf(k),"stroke-width":k==="nvda"?3.5:2,opacity:MC_AI.has(k)?.85:.45,class:"link"+(dim(k)?" dim":"")},svg);
+      }
+    }
+  });
+  MC_COLS.forEach((c,ci)=>{
+    const cx=colW*ci+colW/2;
+    const t1=el("text",{x:cx,y:24,"text-anchor":"middle",class:"col-h"},svg); t1.textContent=c.h;
+    const t2=el("text",{x:cx,y:44,"text-anchor":"middle",class:"col-s"},svg); t2.textContent=c.s;
+    c.r.forEach(([k,v],ri)=>{
+      const y=T+ri*rowH; const ai=MC_AI.has(k), nv=k==="nvda";
+      const g=el("g",{class:"pill"+(dim(k)?" dim":"")},svg);
+      el("rect",{x:cx-pw/2,y,width:pw,height:ph,rx:8,fill:nv?"var(--accent)":(ai?"var(--accent-soft)":"var(--surface-2)"),stroke:nv?"var(--accent)":(ai?"var(--c-google)":"var(--line)"),"stroke-width":1},g);
+      if(ci===0){const rk=el("text",{x:8,y:y+ph/2+4,class:"rk"},svg); rk.textContent=(ri+1)}
+      const nm=el("text",{x:cx-pw/2+10,y:y+ph/2+4.5,class:"pill-t",fill:nv?"var(--bg)":"var(--ink)"},g); nm.textContent=MC_NAMES[k];
+      const vv=el("text",{x:cx+pw/2-10,y:y+ph/2+4.5,"text-anchor":"end",class:"pill-v",fill:nv?"var(--bg)":"var(--muted)"},g); vv.textContent=v.toFixed(2);
+    });
+  });
+  // NVIDIA out-of-top10 marker for 2022
+  const nx=colW/2; const ny=T+10*rowH+6;
+  const g=el("g",{},svg);
+  el("rect",{x:nx-pw/2,y:ny,width:pw,height:ph,rx:8,fill:"none",stroke:"var(--accent)","stroke-dasharray":"4 3"},g);
+  const a=el("text",{x:nx-pw/2+10,y:ny+ph/2+4.5,class:"pill-t",fill:"var(--accent)"},g); a.textContent="エヌビディア";
+  const b=el("text",{x:nx+pw/2-10,y:ny+ph/2+4.5,"text-anchor":"end",class:"pill-v",fill:"var(--accent)"},g); b.textContent="0.36";
+  const c2=el("text",{x:nx,y:ny+ph+16,"text-anchor":"middle",class:"col-s"},g); c2.textContent="圏外（10位以下）";
+  const p2=pos.nvda[1]; const x1=nx+pw/2,x2=p2.x-pw/2,mx=(x1+x2)/2;
+  el("path",{d:`M${x1},${ny+ph/2} C${mx},${ny+ph/2} ${mx},${p2.y} ${x2},${p2.y}`,fill:"none",stroke:"var(--accent)","stroke-width":3.5,"stroke-dasharray":"6 4"},svg);
+}
+$("#mcAll").onclick=()=>{mcMode="all";$("#mcAll").setAttribute("aria-pressed","true");$("#mcAi").setAttribute("aria-pressed","false");renderBump()};
+$("#mcAi").onclick=()=>{mcMode="ai";$("#mcAi").setAttribute("aria-pressed","true");$("#mcAll").setAttribute("aria-pressed","false");renderBump()};
+
+/* ================= SOCIETY ================= */
+$("#socCols").innerHTML=SOC.map(col=>`<div class="soc-col"><h3>${col.y}</h3>${col.items.map(([d,k,t,p])=>`<div class="card soc-item"><div class="top"><span class="d">${d}</span><span class="tag ${k}">${({"k-policy":"政策・国際","k-law":"法律・訴訟","k-society":"社会・仕事","k-japan":"日本","k-money":"投資・市場"})[k]}</span></div><div class="t">${esc(t)}</div><p>${esc(p)}</p></div>`).join("")}</div>`).join("");
+
+/* ================= NAV highlight ================= */
+(function(){
+  const links=[...document.querySelectorAll("#navlinks a")];
+  const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+  const io=new IntersectionObserver(ents=>{ents.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+en.target.id));const on=links.find(l=>l.classList.contains("on")),bar=on&&on.parentElement;if(bar)bar.scrollLeft=on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2}})},{rootMargin:"-40% 0px -55% 0px"});
+  secs.forEach(s=>s&&io.observe(s));
+})();
+
+/* ================= INIT ================= */
+renderFilters(); renderLanes(); renderList(); renderSvc(); renderBump();
+selected=EV[0].id; showDetail(EV[0]); renderLanes();
+</script>
+
+</body>
+</html>
